@@ -356,6 +356,12 @@
                 </a>
             </li>
 
+            <li class="nav-item">
+                <a href="{{ route('precedents.index') }}" class="nav-link {{ request()->routeIs('precedents.*') ? 'active' : '' }}">
+                    <span><i class="bi bi-journal-bookmark nav-icon"></i> Case Precedents</span>
+                </a>
+            </li>
+
             <div class="nav-heading">FINANCE & BILLING</div>
 
             <li class="nav-item">

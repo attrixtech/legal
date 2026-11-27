@@ -16,11 +16,8 @@ Develop a complete, production-ready Advocate / Law Firm Management System using
 ## Modules
 
 1. Dashboard: Active cases, pending cases, today's hearings, upcoming hearings, pending payments, recent activities and monthly financial summary.
-
 2. Client Management: Client CRUD, contact details, client type, notes, documents, case history and payment history.
-
 3. Case Management: Case number, case title, client, court, case category, registration number, plaintiff, defendant, opposite party advocate, judge, filing date, status, description and attachments.
-
 4. Hearing Management: Schedule hearings, court details, hearing purpose, hearing notes, previous hearing history and next hearing date.
 
 5. Task Management: Create case-related tasks, deadlines, priorities, task status and reminders.

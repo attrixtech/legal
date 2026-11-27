@@ -15,6 +15,7 @@ use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\PrecedentController;
 
 // Guest Authentication Routes
 Route::middleware('guest')->group(function () {
@@ -66,6 +67,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/appointments', [AppointmentController::class, 'store'])->name('appointments.store');
     Route::put('/appointments/{appointment}', [AppointmentController::class, 'update'])->name('appointments.update');
     Route::delete('/appointments/{appointment}', [AppointmentController::class, 'destroy'])->name('appointments.destroy');
+
+    // Case Precedents & Judgment Research (AWS Open Data)
+    Route::prefix('precedents')->name('precedents.')->group(function () {
+        Route::get('/', [PrecedentController::class, 'index'])->name('index');
+        Route::post('/sync', [PrecedentController::class, 'sync'])->name('sync');
+        Route::get('/{precedent}', [PrecedentController::class, 'show'])->name('show');
+        Route::get('/{precedent}/pdf', [PrecedentController::class, 'pdf'])->name('pdf');
+        Route::patch('/{precedent}/bookmark', [PrecedentController::class, 'toggleBookmark'])->name('bookmark');
+    });
 
     // Reports
     Route::prefix('reports')->name('reports.')->group(function () {
