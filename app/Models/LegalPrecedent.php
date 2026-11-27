@@ -8,10 +8,13 @@ class LegalPrecedent extends Model
 {
     protected $fillable = [
         'source',
+        'court_code',
         'court_name',
+        'state',
         'case_title',
         'citation',
         'case_number',
+        'case_type',
         'cnr_number',
         'decision_date',
         'year',

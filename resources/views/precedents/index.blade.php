@@ -7,12 +7,12 @@
     <div>
         <h1 class="page-title"><i class="bi bi-journal-bookmark text-primary me-2"></i>Case Precedents & Win Strategy</h1>
         <div class="text-muted small">
-            Check previous Supreme Court judgments, analyze legal issues & outcomes, and strengthen your arguments to increase your chances of winning.
+            Check previous Supreme Court & State High Court judgments, analyze legal issues & outcomes, and strengthen your arguments to increase your chances of winning.
         </div>
     </div>
     <div class="d-flex gap-2">
-        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#syncAwsModal">
-            <i class="bi bi-cloud-download me-1"></i> Sync from AWS Open Data
+        <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#syncAwsModal">
+            <i class="bi bi-cloud-download me-1"></i> Download by State / Type / Keyword
         </button>
     </div>
 </div>
@@ -41,50 +41,64 @@
         <div class="card stat-card mb-0">
             <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-unlock"></i></div>
             <div>
-                <div class="stat-label">Access Mode</div>
-                <div class="stat-value fs-6 fw-bold text-success">Free Public Archive (CC-BY-4.0)</div>
+                <div class="stat-label">Public Open Data Source</div>
+                <div class="stat-value fs-6 fw-bold text-success">SC & 25 High Courts (Free)</div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Search & Filter Bar -->
+<!-- Advanced Search & Filter Bar -->
 <div class="card mb-3">
     <div class="card-body p-2">
         <form method="GET" action="{{ route('precedents.index') }}" class="row g-2 align-items-center">
-            <div class="col-12 col-md-5">
+            <div class="col-12 col-md-4">
                 <div class="input-group input-group-sm">
                     <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
-                    <input type="text" name="search" class="form-control" placeholder="Search by topic, section (e.g. s.219, bail, appeal), party, judge, citation..." value="{{ request('search') }}">
+                    <input type="text" name="search" class="form-control" placeholder="Keyword, section (e.g. s.219, bail, 138), party, citation..." value="{{ request('search') }}">
                 </div>
             </div>
-            <div class="col-4 col-md-2">
+            <div class="col-6 col-md-2">
+                <select name="state" class="form-select form-select-sm" onchange="this.form.submit()">
+                    <option value="">All States / Courts</option>
+                    @foreach($states as $st)
+                        <option value="{{ $st }}" {{ request('state') == $st ? 'selected' : '' }}>{{ $st }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <select name="case_type" class="form-select form-select-sm" onchange="this.form.submit()">
+                    <option value="">All Case Types</option>
+                    @foreach($caseTypes as $ct)
+                        <option value="{{ $ct }}" {{ request('case_type') == $ct ? 'selected' : '' }}>{{ $ct }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-4 col-md-1">
                 <select name="year" class="form-select form-select-sm" onchange="this.form.submit()">
-                    <option value="">All Years</option>
+                    <option value="">Year</option>
                     @foreach($years as $yr)
                         <option value="{{ $yr }}" {{ request('year') == $yr ? 'selected' : '' }}>{{ $yr }}</option>
                     @endforeach
                 </select>
             </div>
-            <div class="col-4 col-md-2">
-                <select name="disposal" class="form-select form-select-sm" onchange="this.form.submit()">
-                    <option value="">All Outcomes</option>
-                    <option value="allowed" {{ request('disposal') == 'allowed' ? 'selected' : '' }}>Allowed / Won</option>
-                    <option value="disposed" {{ request('disposal') == 'disposed' ? 'selected' : '' }}>Disposed Off</option>
-                    <option value="dismissed" {{ request('disposal') == 'dismissed' ? 'selected' : '' }}>Dismissed</option>
-                </select>
-            </div>
-            <div class="col-4 col-md-1">
-                <div class="form-check form-switch pt-1" title="Bookmarked Only">
-                    <input class="form-check-input" type="checkbox" name="bookmarked" value="1" id="bookmarkedFilter" {{ request('bookmarked') ? 'checked' : '' }} onchange="this.form.submit()">
-                    <label class="form-check-label small" for="bookmarkedFilter"><i class="bi bi-bookmark-fill text-warning"></i></label>
+            <div class="col-8 col-md-3">
+                <div class="input-group input-group-sm">
+                    <select name="disposal" class="form-select form-select-sm" onchange="this.form.submit()">
+                        <option value="">All Outcomes</option>
+                        <option value="allow" {{ request('disposal') == 'allow' ? 'selected' : '' }}>Allowed / Won</option>
+                        <option value="dispos" {{ request('disposal') == 'dispos' ? 'selected' : '' }}>Disposed</option>
+                        <option value="dismiss" {{ request('disposal') == 'dismiss' ? 'selected' : '' }}>Dismissed</option>
+                    </select>
+                    <div class="input-group-text bg-white" title="Bookmarked Only">
+                        <input class="form-check-input mt-0" type="checkbox" name="bookmarked" value="1" {{ request('bookmarked') ? 'checked' : '' }} onchange="this.form.submit()">
+                        <i class="bi bi-bookmark-fill text-warning ms-1"></i>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    @if(request()->anyFilled(['search', 'state', 'case_type', 'year', 'disposal', 'judge', 'bookmarked']))
+                        <a href="{{ route('precedents.index') }}" class="btn btn-outline-secondary" title="Reset"><i class="bi bi-x-lg"></i></a>
+                    @endif
                 </div>
-            </div>
-            <div class="col-12 col-md-2 d-flex gap-1">
-                <button type="submit" class="btn btn-sm btn-primary w-100">Search</button>
-                @if(request()->anyFilled(['search', 'year', 'disposal', 'bookmarked']))
-                    <a href="{{ route('precedents.index') }}" class="btn btn-sm btn-outline-secondary" title="Reset"><i class="bi bi-x-lg"></i></a>
-                @endif
             </div>
         </form>
     </div>
@@ -97,9 +111,12 @@
             <div class="d-flex justify-content-between align-items-start gap-2">
                 <div>
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                        <a href="{{ route('precedents.show', $p->id) }}" class="fw-bold text-primary text-decoration-none" style="font-size: 14px;">
-                            {{ $p->case_title }}
-                        </a>
+                        <span class="badge {{ $p->source === 'supreme_court' ? 'bg-primary-subtle text-primary' : 'bg-info-subtle text-info' }}">
+                            {{ $p->state ?: $p->court_name }}
+                        </span>
+                        @if($p->case_type)
+                            <span class="badge bg-light text-dark border">{{ $p->case_type }}</span>
+                        @endif
                         @if($p->disposal_nature)
                             <span class="badge {{ str_contains(strtolower($p->disposal_nature), 'allow') ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }}">
                                 {{ $p->disposal_nature }}
@@ -107,9 +124,15 @@
                         @endif
                     </div>
 
+                    <div class="mb-1">
+                        <a href="{{ route('precedents.show', $p->id) }}" class="fw-bold text-dark text-decoration-none" style="font-size: 14px;">
+                            {{ $p->case_title }}
+                        </a>
+                    </div>
+
                     <div class="text-muted small mb-2">
                         @if($p->citation)
-                            <span class="fw-semibold text-dark me-2">{{ $p->citation }}</span>
+                            <span class="fw-semibold text-primary me-2">{{ $p->citation }}</span>
                         @endif
                         @if($p->case_number)
                             <span class="me-2">&bull; {{ $p->case_number }}</span>
@@ -124,7 +147,7 @@
 
                     @if($p->judges)
                         <div class="small text-secondary mb-2">
-                            <strong>Coram:</strong> {{ $p->judges }}
+                            <strong>Coram / Judge:</strong> {{ $p->judges }}
                         </div>
                     @endif
 
@@ -158,9 +181,9 @@
     <div class="card">
         <div class="card-body text-center py-5 text-muted">
             <i class="bi bi-journal-x fs-2 mb-2 d-block"></i>
-            <p class="mb-2">No judgments matched your search criteria.</p>
+            <p class="mb-2">No judgments matched your search criteria in the local index.</p>
             <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#syncAwsModal">
-                <i class="bi bi-cloud-download me-1"></i> Sync Judgments from AWS Open Data
+                <i class="bi bi-cloud-download me-1"></i> Download Judgments by State / Type / Keyword
             </button>
         </div>
     </div>
@@ -173,43 +196,79 @@
 @endif
 
 <div class="text-center text-muted small mt-3 mb-2">
-    Public Judgment Archive powered by <strong>AWS Registry of Open Data</strong> (Indian Supreme Court Judgments by eCourts / Dattam Labs &bull; License: CC-BY-4.0). No AWS account required.
+    Public Judgment Archive powered by <strong>AWS Registry of Open Data</strong> (Indian Supreme Court & High Court Judgments by eCourts / Dattam Labs &bull; License: CC-BY-4.0). No AWS account required.
 </div>
 
-<!-- Sync AWS Open Data Modal -->
+<!-- Sync AWS Open Data Modal (State / Type / Keyword) -->
 <div class="modal fade" id="syncAwsModal" tabindex="-1">
-    <div class="modal-dialog modal-sm">
+    <div class="modal-dialog">
         <div class="modal-content">
             <form action="{{ route('precedents.sync') }}" method="POST">
                 @csrf
                 <div class="modal-header py-2">
-                    <h6 class="modal-title fw-bold">Sync Judgments (AWS S3)</h6>
+                    <h6 class="modal-title fw-bold"><i class="bi bi-cloud-download text-primary me-2"></i>Download Judgments from AWS Open Data</h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-2">
-                        <label class="form-label">Judgment Year</label>
-                        <select name="year" class="form-select">
-                            @for($y = 2025; $y >= 2015; $y--)
-                                <option value="{{ $y }}">{{ $y }}</option>
-                            @endfor
+                    <div class="mb-3">
+                        <label class="form-label">Court / State <span class="text-danger">*</span></label>
+                        <select name="court_code" class="form-select" required>
+                            @foreach($courtDirectory as $code => $info)
+                                <option value="{{ $code }}">{{ $info['state'] }} &mdash; {{ $info['name'] }}</option>
+                            @endforeach
                         </select>
                     </div>
-                    <div class="mb-2">
-                        <label class="form-label">Records to Fetch</label>
-                        <select name="limit" class="form-select">
-                            <option value="15">15 Judgments</option>
-                            <option value="25" selected>25 Judgments</option>
-                            <option value="50">50 Judgments</option>
-                        </select>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Decision Year <span class="text-danger">*</span></label>
+                            <select name="year" class="form-select" required>
+                                @for($y = 2025; $y >= 2015; $y--)
+                                    <option value="{{ $y }}">{{ $y }}</option>
+                                @endfor
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Max Cases to Download</label>
+                            <select name="limit" class="form-select" required>
+                                <option value="10">10 Judgments</option>
+                                <option value="20" selected>20 Judgments</option>
+                                <option value="30">30 Judgments</option>
+                                <option value="50">50 Judgments</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="text-muted small">
-                        Fetches metadata anonymously from <code>s3://indian-supreme-court-judgments</code>.
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Case Type Filter (Optional)</label>
+                            <select name="case_type" class="form-select">
+                                <option value="">Any Case Type</option>
+                                <option value="Criminal">Criminal Appeal / Revision</option>
+                                <option value="Civil">Civil Appeal / Suit</option>
+                                <option value="Writ">Writ Petition</option>
+                                <option value="Bail">Bail Application</option>
+                                <option value="Arbitration">Arbitration</option>
+                                <option value="Matrimonial">Matrimonial / Family</option>
+                                <option value="SLP">Special Leave Petition</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Keyword / Section (Optional)</label>
+                            <input type="text" name="keyword" class="form-control" placeholder="e.g. bail, 138, 420, property">
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border small text-muted mb-0 py-2">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Downloads metadata directly from public AWS S3 buckets (no AWS account required).
                     </div>
                 </div>
                 <div class="modal-footer py-2">
                     <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-sm btn-primary">Start Sync</button>
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        <i class="bi bi-download me-1"></i> Download & Index Cases
+                    </button>
                 </div>
             </form>
         </div>

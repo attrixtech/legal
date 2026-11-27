@@ -25,12 +25,24 @@ class PrecedentController extends Controller
             });
         }
 
+        if ($request->filled('state')) {
+            $query->where('state', $request->state);
+        }
+
+        if ($request->filled('case_type')) {
+            $query->where('case_type', $request->case_type);
+        }
+
         if ($request->filled('year')) {
             $query->where('year', $request->year);
         }
 
         if ($request->filled('disposal')) {
             $query->where('disposal_nature', 'LIKE', "%{$request->disposal}%");
+        }
+
+        if ($request->filled('judge')) {
+            $query->where('judges', 'LIKE', '%' . trim($request->judge) . '%');
         }
 
         if ($request->boolean('bookmarked')) {
@@ -43,10 +55,22 @@ class PrecedentController extends Controller
             ->withQueryString();
 
         $years = LegalPrecedent::select('year')->distinct()->orderBy('year', 'desc')->pluck('year');
+        $states = LegalPrecedent::whereNotNull('state')->select('state')->distinct()->orderBy('state')->pluck('state');
+        $caseTypes = LegalPrecedent::whereNotNull('case_type')->select('case_type')->distinct()->orderBy('case_type')->pluck('case_type');
+
+        $courtDirectory = AwsJudgmentSyncService::getCourtDirectory();
         $totalCount = LegalPrecedent::count();
         $bookmarkedCount = LegalPrecedent::where('is_bookmarked', true)->count();
 
-        return view('precedents.index', compact('precedents', 'years', 'totalCount', 'bookmarkedCount'));
+        return view('precedents.index', compact(
+            'precedents',
+            'years',
+            'states',
+            'caseTypes',
+            'courtDirectory',
+            'totalCount',
+            'bookmarkedCount'
+        ));
     }
 
     public function show(LegalPrecedent $precedent)
@@ -85,14 +109,30 @@ class PrecedentController extends Controller
     public function sync(Request $request, AwsJudgmentSyncService $syncService)
     {
         $validated = $request->validate([
+            'court_code' => ['required', 'string', 'max:30'],
             'year' => ['required', 'integer', 'min:1950', 'max:2026'],
             'limit' => ['required', 'integer', 'min:5', 'max:50'],
+            'case_type' => ['nullable', 'string', 'max:60'],
+            'keyword' => ['nullable', 'string', 'max:100'],
         ]);
 
         try {
-            $result = $syncService->syncSupremeCourt((int) $validated['year'], (int) $validated['limit']);
-            return redirect()->route('precedents.index', ['year' => $validated['year']])
-                ->with('success', "Synced {$result['synced']} Supreme Court judgments for {$validated['year']} from AWS Open Data.");
+            $result = $syncService->sync(
+                $validated['court_code'],
+                (int) $validated['year'],
+                (int) $validated['limit'],
+                $validated['case_type'] ?: null,
+                $validated['keyword'] ?: null
+            );
+
+            $directory = AwsJudgmentSyncService::getCourtDirectory();
+            $courtInfo = $directory[$validated['court_code']] ?? ['name' => $validated['court_code'], 'state' => null];
+
+            return redirect()->route('precedents.index', array_filter([
+                'year' => $validated['year'],
+                'state' => $courtInfo['state'],
+                'search' => $validated['keyword'] ?: null,
+            ]))->with('success', "Downloaded {$result['synced']} judgments from {$courtInfo['name']} ({$validated['year']}).");
         } catch (\Exception $e) {
             return back()->with('error', 'Sync error: ' . $e->getMessage());
         }
