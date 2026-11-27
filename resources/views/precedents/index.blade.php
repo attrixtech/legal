@@ -194,17 +194,30 @@
                 }
             @endphp
             @if($matchedCode)
-                <form action="{{ route('precedents.sync') }}" method="POST" class="d-inline">
-                    @csrf
-                    <input type="hidden" name="court_code" value="{{ $matchedCode }}">
-                    <input type="hidden" name="year" value="{{ request('year', 2025) }}">
-                    <input type="hidden" name="limit" value="20">
-                    <input type="hidden" name="case_type" value="{{ request('case_type') }}">
-                    <input type="hidden" name="keyword" value="{{ request('search') }}">
-                    <button type="submit" class="btn btn-sm btn-primary">
-                        <i class="bi bi-cloud-download me-1"></i> Download {{ request('state') }} Judgments Now (Free)
-                    </button>
-                </form>
+                <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+                    <form action="{{ route('precedents.sync') }}" method="POST" class="d-inline">
+                        @csrf
+                        <input type="hidden" name="court_code" value="{{ $matchedCode }}">
+                        <input type="hidden" name="year" value="{{ request('year', 2025) }}">
+                        <input type="hidden" name="limit" value="20">
+                        <input type="hidden" name="case_type" value="{{ request('case_type') }}">
+                        <input type="hidden" name="keyword" value="{{ request('search') }}">
+                        <button type="submit" class="btn btn-sm btn-primary">
+                            <i class="bi bi-cloud-download me-1"></i> Download {{ request('state') }} Judgments Now (Free)
+                        </button>
+                    </form>
+                    @if(request('search') || request('case_type'))
+                        <form action="{{ route('precedents.sync') }}" method="POST" class="d-inline">
+                            @csrf
+                            <input type="hidden" name="court_code" value="{{ $matchedCode }}">
+                            <input type="hidden" name="year" value="{{ request('year', 2025) }}">
+                            <input type="hidden" name="limit" value="20">
+                            <button type="submit" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-cloud-arrow-down me-1"></i> Download All {{ request('state') }} (No Filters)
+                            </button>
+                        </form>
+                    @endif
+                </div>
             @else
                 <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#syncAwsModal">
                     <i class="bi bi-cloud-download me-1"></i> Download Judgments by State / Type / Keyword
@@ -237,9 +250,20 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label">Court / State <span class="text-danger">*</span></label>
+                        @php
+                            $selectedCourtCode = 'supreme_court';
+                            if (request('state')) {
+                                foreach ($courtDirectory as $code => $info) {
+                                    if ($info['state'] === request('state')) {
+                                        $selectedCourtCode = $code;
+                                        break;
+                                    }
+                                }
+                            }
+                        @endphp
                         <select name="court_code" class="form-select" required>
                             @foreach($courtDirectory as $code => $info)
-                                <option value="{{ $code }}">{{ $info['state'] }} &mdash; {{ $info['name'] }}</option>
+                                <option value="{{ $code }}" {{ $selectedCourtCode === $code ? 'selected' : '' }}>{{ $info['state'] }} &mdash; {{ $info['name'] }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -249,7 +273,7 @@
                             <label class="form-label">Decision Year <span class="text-danger">*</span></label>
                             <select name="year" class="form-select" required>
                                 @for($y = 2025; $y >= 2015; $y--)
-                                    <option value="{{ $y }}">{{ $y }}</option>
+                                    <option value="{{ $y }}" {{ (int)request('year', 2025) === $y ? 'selected' : '' }}>{{ $y }}</option>
                                 @endfor
                             </select>
                         </div>
@@ -269,18 +293,18 @@
                             <label class="form-label">Case Type Filter (Optional)</label>
                             <select name="case_type" class="form-select">
                                 <option value="">Any Case Type</option>
-                                <option value="Criminal">Criminal Appeal / Revision</option>
-                                <option value="Civil">Civil Appeal / Suit</option>
-                                <option value="Writ">Writ Petition</option>
-                                <option value="Bail">Bail Application</option>
-                                <option value="Arbitration">Arbitration</option>
-                                <option value="Matrimonial">Matrimonial / Family</option>
-                                <option value="SLP">Special Leave Petition</option>
+                                <option value="Criminal" {{ request('case_type') === 'Criminal' ? 'selected' : '' }}>Criminal Appeal / Revision</option>
+                                <option value="Civil" {{ request('case_type') === 'Civil' ? 'selected' : '' }}>Civil Appeal / Suit</option>
+                                <option value="Writ" {{ request('case_type') === 'Writ' ? 'selected' : '' }}>Writ Petition</option>
+                                <option value="Bail" {{ request('case_type') === 'Bail' ? 'selected' : '' }}>Bail Application</option>
+                                <option value="Arbitration" {{ request('case_type') === 'Arbitration' ? 'selected' : '' }}>Arbitration</option>
+                                <option value="Matrimonial" {{ request('case_type') === 'Matrimonial' ? 'selected' : '' }}>Matrimonial / Family</option>
+                                <option value="SLP" {{ request('case_type') === 'SLP' ? 'selected' : '' }}>Special Leave Petition</option>
                             </select>
                         </div>
                         <div class="col-6">
                             <label class="form-label">Keyword / Section (Optional)</label>
-                            <input type="text" name="keyword" class="form-control" placeholder="e.g. bail, 138, 420, property">
+                            <input type="text" name="keyword" class="form-control" placeholder="e.g. bail, 138, 420, property" value="{{ request('search') }}">
                         </div>
                     </div>
 

@@ -150,11 +150,27 @@ class PrecedentController extends Controller
             $directory = AwsJudgmentSyncService::getCourtDirectory();
             $courtInfo = $directory[$validated['court_code']] ?? ['name' => $validated['court_code'], 'state' => null];
 
+            if ($result['synced'] > 0) {
+                if (isset($result['matched_keyword']) && $result['matched_keyword'] === false && !empty($validated['keyword'])) {
+                    $msg = "Downloaded {$result['synced']} latest judgments from {$courtInfo['name']} ({$validated['year']}). No exact match in scanned sample for '{$validated['keyword']}', so latest judgments were indexed.";
+                    return redirect()->route('precedents.index', array_filter([
+                        'year' => $validated['year'],
+                        'state' => $courtInfo['state'],
+                    ]))->with('success', $msg);
+                }
+
+                return redirect()->route('precedents.index', array_filter([
+                    'year' => $validated['year'],
+                    'state' => $courtInfo['state'],
+                    'search' => $validated['keyword'] ?: null,
+                    'case_type' => $validated['case_type'] ?: null,
+                ]))->with('success', "Downloaded {$result['synced']} judgments from {$courtInfo['name']} ({$validated['year']}).");
+            }
+
             return redirect()->route('precedents.index', array_filter([
                 'year' => $validated['year'],
                 'state' => $courtInfo['state'],
-                'search' => $validated['keyword'] ?: null,
-            ]))->with('success', "Downloaded {$result['synced']} judgments from {$courtInfo['name']} ({$validated['year']}).");
+            ]))->with('error', "No judgments found for {$courtInfo['name']} in {$validated['year']}. Please try another year.");
         } catch (\Exception $e) {
             return back()->with('error', 'Sync error: ' . $e->getMessage());
         }
