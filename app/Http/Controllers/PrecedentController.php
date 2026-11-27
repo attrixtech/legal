@@ -54,11 +54,33 @@ class PrecedentController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        $years = LegalPrecedent::select('year')->distinct()->orderBy('year', 'desc')->pluck('year');
-        $states = LegalPrecedent::whereNotNull('state')->select('state')->distinct()->orderBy('state')->pluck('state');
-        $caseTypes = LegalPrecedent::whereNotNull('case_type')->select('case_type')->distinct()->orderBy('case_type')->pluck('case_type');
-
         $courtDirectory = AwsJudgmentSyncService::getCourtDirectory();
+
+        $years = LegalPrecedent::select('year')->distinct()->orderBy('year', 'desc')->pluck('year');
+        if ($years->isEmpty()) {
+            $years = collect(range(2025, 2020));
+        }
+
+        // Show all 26 States / Courts from the directory in the search filter
+        $states = collect($courtDirectory)->pluck('state', 'state')->values();
+
+        // Standard case types + any custom ones in DB
+        $standardTypes = collect([
+            'Criminal Appeal',
+            'Civil Appeal',
+            'Writ Petition',
+            'Bail Application',
+            'Criminal Revision',
+            'Special Leave Petition (SLP)',
+            'Civil First/Second Appeal',
+            'Matrimonial / Family',
+            'Arbitration',
+            'Contempt Petition',
+            'General / Miscellaneous',
+        ]);
+        $dbTypes = LegalPrecedent::whereNotNull('case_type')->select('case_type')->distinct()->pluck('case_type');
+        $caseTypes = $standardTypes->merge($dbTypes)->unique()->values();
+
         $totalCount = LegalPrecedent::count();
         $bookmarkedCount = LegalPrecedent::where('is_bookmarked', true)->count();
 

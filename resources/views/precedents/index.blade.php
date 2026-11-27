@@ -181,10 +181,35 @@
     <div class="card">
         <div class="card-body text-center py-5 text-muted">
             <i class="bi bi-journal-x fs-2 mb-2 d-block"></i>
-            <p class="mb-2">No judgments matched your search criteria in the local index.</p>
-            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#syncAwsModal">
-                <i class="bi bi-cloud-download me-1"></i> Download Judgments by State / Type / Keyword
-            </button>
+            <p class="mb-2">No judgments found locally for this filter.</p>
+            @php
+                $matchedCode = null;
+                if (request('state')) {
+                    foreach ($courtDirectory as $code => $info) {
+                        if ($info['state'] === request('state')) {
+                            $matchedCode = $code;
+                            break;
+                        }
+                    }
+                }
+            @endphp
+            @if($matchedCode)
+                <form action="{{ route('precedents.sync') }}" method="POST" class="d-inline">
+                    @csrf
+                    <input type="hidden" name="court_code" value="{{ $matchedCode }}">
+                    <input type="hidden" name="year" value="{{ request('year', 2025) }}">
+                    <input type="hidden" name="limit" value="20">
+                    <input type="hidden" name="case_type" value="{{ request('case_type') }}">
+                    <input type="hidden" name="keyword" value="{{ request('search') }}">
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        <i class="bi bi-cloud-download me-1"></i> Download {{ request('state') }} Judgments Now (Free)
+                    </button>
+                </form>
+            @else
+                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#syncAwsModal">
+                    <i class="bi bi-cloud-download me-1"></i> Download Judgments by State / Type / Keyword
+                </button>
+            @endif
         </div>
     </div>
 @endforelse
