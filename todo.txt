@@ -1,0 +1,59 @@
+# Build Advocate / Law Firm Manager – LegalDesk
+
+Develop a complete, production-ready Advocate / Law Firm Management System using Laravel, MySQL, Bootstrap 5, HTML, CSS and JavaScript.
+
+## Design Requirements
+- Modern, minimal, professional interface.
+- Light background with white content cards.
+- Compact sidebar navigation.
+- Small fonts (12–14px).
+- Clean tables with search, filters and pagination.
+- Compact forms with properly aligned fields.
+- Responsive desktop, tablet and mobile layouts.
+- Avoid unnecessary animations, oversized headings and excessive spacing.
+- No multi-branch or multi-office functionality.
+
+## Modules
+
+1. Dashboard: Active cases, pending cases, today's hearings, upcoming hearings, pending payments, recent activities and monthly financial summary.
+
+2. Client Management: Client CRUD, contact details, client type, notes, documents, case history and payment history.
+
+3. Case Management: Case number, case title, client, court, case category, registration number, plaintiff, defendant, opposite party advocate, judge, filing date, status, description and attachments.
+
+4. Hearing Management: Schedule hearings, court details, hearing purpose, hearing notes, previous hearing history and next hearing date.
+
+5. Task Management: Create case-related tasks, deadlines, priorities, task status and reminders.
+
+6. Document Management: Upload, categorize, preview, download and manage case and client documents.
+
+7. Fees & Payments: Professional fees, consultation charges, advances, partial payments, outstanding balances, payment history and printable receipts.
+
+8. Expense Management: Court fees, travel, filing, documentation and miscellaneous expenses.
+
+9. Calendar: Monthly calendar showing hearings, appointments, tasks and deadlines.
+
+10. Reports: Cases, clients, hearings, collections, pending payments, expenses, monthly income and profit reports. Support PDF and Excel exports.
+
+11. Settings: Advocate profile, firm details, enrollment number, office address, contact details, logo, password change, currency and receipt configuration.
+
+## Development Requirements
+- Implement complete CRUD operations.
+- Use Laravel migrations, models, controllers, middleware and validation.
+- Use proper database relationships and foreign keys.
+- Implement secure authentication and authorization.
+- Use CSRF protection and secure file upload validation.
+- Use soft deletes where appropriate.
+- Maintain activity logs for important case and payment changes.
+- Use database transactions for financial operations.
+- Generate unique case reference numbers.
+- Prevent accidental duplicate payments.
+- Implement server-side pagination, searching and filtering.
+- Include proper error handling and success notifications.
+- Include sample/demo data for testing.
+- Provide database migrations and installation documentation.
+
+## Important
+This is a legal practice management tool, not a court filing or e-filing platform. Do not claim integration with Indian courts or eCourts unless separately implemented and authorized.
+
+Build every module as a functional feature, not just a static UI. Ensure the entire application works end-to-end.

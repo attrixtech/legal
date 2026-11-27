@@ -1,0 +1,85 @@
+@extends('layouts.app')
+
+@section('title', 'Fee Collections Report')
+
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+    <div>
+        <a href="{{ route('reports.index') }}" class="text-secondary small text-decoration-none"><i class="bi bi-arrow-left me-1"></i> Reports Hub</a>
+        <h1 class="page-title mt-1">Fee Collections Report</h1>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ request()->fullUrlWithQuery(['export' => 'excel']) }}" class="btn btn-sm btn-outline-success">
+            <i class="bi bi-file-earmark-excel me-1"></i> Export Excel (CSV)
+        </a>
+        <button onclick="window.print()" class="btn btn-sm btn-primary">
+            <i class="bi bi-printer me-1"></i> Print / Save PDF
+        </button>
+    </div>
+</div>
+
+<div class="card mb-3 no-print">
+    <div class="card-body p-2">
+        <form method="GET" class="row g-2 align-items-center">
+            <div class="col-md-3">
+                <select name="payment_method" class="form-select form-select-sm">
+                    <option value="">All Payment Methods</option>
+                    <option value="cash" {{ request('payment_method') == 'cash' ? 'selected' : '' }}>Cash</option>
+                    <option value="upi" {{ request('payment_method') == 'upi' ? 'selected' : '' }}>UPI</option>
+                    <option value="bank_transfer" {{ request('payment_method') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                    <option value="cheque" {{ request('payment_method') == 'cheque' ? 'selected' : '' }}>Cheque</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <input type="date" name="date_from" class="form-control form-control-sm" value="{{ request('date_from') }}">
+            </div>
+            <div class="col-md-3">
+                <input type="date" name="date_to" class="form-control form-control-sm" value="{{ request('date_to') }}">
+            </div>
+            <div class="col-md-3 d-flex gap-1">
+                <button type="submit" class="btn btn-sm btn-primary w-100">Filter</button>
+                <a href="{{ route('reports.collections') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><strong>{{ \App\Models\Setting::get('firm_name', 'LegalDesk') }}</strong> &mdash; Collections ({{ $payments->count() }} receipts)</span>
+        <span class="fw-bold text-success">Total Collected: {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($totalCollected, 2) }}</span>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm">
+                <thead>
+                    <tr>
+                        <th>Receipt #</th>
+                        <th>Date</th>
+                        <th>Client</th>
+                        <th>Case #</th>
+                        <th>Method</th>
+                        <th>Reference</th>
+                        <th class="text-end">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($payments as $p)
+                        <tr>
+                            <td class="fw-semibold">{{ $p->payment_number }}</td>
+                            <td>{{ $p->payment_date->format('d M Y') }}</td>
+                            <td>{{ $p->client->name ?? '—' }}</td>
+                            <td>{{ $p->legalCase->case_number ?? 'General' }}</td>
+                            <td>{{ strtoupper(str_replace('_', ' ', $p->payment_method)) }}</td>
+                            <td>{{ $p->transaction_reference ?: ($p->cheque_number ?: '—') }}</td>
+                            <td class="text-end fw-semibold text-success">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($p->amount, 2) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="7" class="text-center py-4 text-muted">No collections found.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@endsection
