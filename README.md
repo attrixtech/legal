@@ -1,4 +1,4 @@
-# LegalDesk – Advocate & Law Firm Management System
+# WeBotApp LegalDesk – Advocate & Law Firm Management System
 
 A clean, modern, and production-ready **Advocate & Law Firm Practice Management System** built with **Laravel 13**, **MySQL**, **Bootstrap 5**, **HTML**, **CSS**, and **JavaScript**.
 
