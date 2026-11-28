@@ -206,7 +206,7 @@ class ReportController extends Controller
     // CSV Exporters
     protected function exportCasesCsv($cases): StreamedResponse
     {
-        $filename = 'legaldesk_cases_' . date('Ymd_His') . '.csv';
+        $filename = 'thrumble_legal_cases_' . date('Ymd_His') . '.csv';
         return response()->streamDownload(function () use ($cases) {
             $handle = fopen('php://output', 'w');
             fputcsv($handle, ['Case Number', 'Title', 'Client', 'Category', 'Court', 'Registration No', 'CNR', 'Filing Date', 'Status', 'Next Hearing Date', 'Agreed Fee']);
@@ -231,7 +231,7 @@ class ReportController extends Controller
 
     protected function exportClientsCsv($clients): StreamedResponse
     {
-        $filename = 'legaldesk_clients_' . date('Ymd_His') . '.csv';
+        $filename = 'thrumble_legal_clients_' . date('Ymd_His') . '.csv';
         return response()->streamDownload(function () use ($clients) {
             $handle = fopen('php://output', 'w');
             fputcsv($handle, ['Client Code', 'Name', 'Type', 'Phone', 'Email', 'Company', 'City', 'Total Cases', 'Status']);
@@ -254,7 +254,7 @@ class ReportController extends Controller
 
     protected function exportHearingsCsv($hearings): StreamedResponse
     {
-        $filename = 'legaldesk_hearings_' . date('Ymd_His') . '.csv';
+        $filename = 'thrumble_legal_hearings_' . date('Ymd_His') . '.csv';
         return response()->streamDownload(function () use ($hearings) {
             $handle = fopen('php://output', 'w');
             fputcsv($handle, ['Hearing Date', 'Time', 'Case Number', 'Case Title', 'Client', 'Court Room', 'Purpose', 'Status', 'Next Date']);
@@ -277,7 +277,7 @@ class ReportController extends Controller
 
     protected function exportPaymentsCsv($payments): StreamedResponse
     {
-        $filename = 'legaldesk_collections_' . date('Ymd_His') . '.csv';
+        $filename = 'thrumble_legal_collections_' . date('Ymd_His') . '.csv';
         return response()->streamDownload(function () use ($payments) {
             $handle = fopen('php://output', 'w');
             fputcsv($handle, ['Receipt Number', 'Date', 'Client', 'Case Number', 'Payment Method', 'Reference No', 'Amount', 'Status']);
@@ -299,7 +299,7 @@ class ReportController extends Controller
 
     protected function exportPendingInvoicesCsv($invoices): StreamedResponse
     {
-        $filename = 'legaldesk_pending_payments_' . date('Ymd_His') . '.csv';
+        $filename = 'thrumble_legal_pending_payments_' . date('Ymd_His') . '.csv';
         return response()->streamDownload(function () use ($invoices) {
             $handle = fopen('php://output', 'w');
             fputcsv($handle, ['Invoice No', 'Client', 'Case Number', 'Invoice Date', 'Due Date', 'Total Amount', 'Paid Amount', 'Balance Due', 'Status']);
@@ -322,7 +322,7 @@ class ReportController extends Controller
 
     protected function exportExpensesCsv($expenses): StreamedResponse
     {
-        $filename = 'legaldesk_expenses_' . date('Ymd_His') . '.csv';
+        $filename = 'thrumble_legal_expenses_' . date('Ymd_His') . '.csv';
         return response()->streamDownload(function () use ($expenses) {
             $handle = fopen('php://output', 'w');
             fputcsv($handle, ['Expense No', 'Date', 'Category', 'Case Number', 'Vendor / Payee', 'Payment Method', 'Amount', 'Billable to Client']);
@@ -344,7 +344,7 @@ class ReportController extends Controller
 
     protected function exportProfitCsv($year, $monthsData, $annualIncome, $annualExpense, $annualProfit): StreamedResponse
     {
-        $filename = "legaldesk_profit_report_{$year}_" . date('Ymd_His') . '.csv';
+        $filename = "thrumble_legal_profit_report_{$year}_" . date('Ymd_His') . '.csv';
         return response()->streamDownload(function () use ($monthsData, $annualIncome, $annualExpense, $annualProfit, $year) {
             $handle = fopen('php://output', 'w');
             fputcsv($handle, ["Annual Practice Profit Report - {$year}"]);

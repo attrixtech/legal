@@ -21,7 +21,7 @@
         <!-- Header -->
         <div class="row border-bottom pb-3 mb-4 align-items-center">
             <div class="col-7">
-                <h4 class="fw-bold text-dark mb-1">{{ \App\Models\Setting::get('firm_name', 'LegalDesk Law Chambers') }}</h4>
+                <h4 class="fw-bold text-dark mb-1">{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</h4>
                 <div class="text-secondary small">
                     {{ \App\Models\Setting::get('advocate_name', 'Advocate') }}
                     @if(\App\Models\Setting::get('enrollment_number'))
@@ -109,7 +109,7 @@
                 <div class="mt-1">{{ \App\Models\Setting::get('receipt_footer_note', 'Subject to realization of cheque/transfer.') }}</div>
             </div>
             <div class="text-end">
-                <div class="mb-3">For <strong>{{ \App\Models\Setting::get('firm_name', 'LegalDesk') }}</strong></div>
+                <div class="mb-3">For <strong>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</strong></div>
                 <div class="border-top pt-1 px-4">Advocate / Authorized Signatory</div>
             </div>
         </div>

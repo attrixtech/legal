@@ -45,7 +45,7 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><strong>{{ \App\Models\Setting::get('firm_name', 'LegalDesk') }}</strong> &mdash; Hearings Report ({{ $hearings->count() }} records)</span>
+        <span><strong>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</strong> &mdash; Hearings Report ({{ $hearings->count() }} records)</span>
         <span class="text-muted small">Generated: {{ date('d M Y, h:i A') }}</span>
     </div>
     <div class="card-body p-0">

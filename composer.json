@@ -1,9 +1,21 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "thrumble/legal",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "thrumble.legal – Advocate & Law Firm Management System.",
+    "keywords": ["thrumble.legal", "legal", "law-firm", "advocate", "laravel"],
+    "authors": [
+        {
+            "name": "Attrix Technologies",
+            "homepage": "https://www.attrixtech.com",
+            "role": "Developer"
+        },
+        {
+            "name": "Infusionn Pvt. Ltd.",
+            "homepage": "https://www.infusionn.in",
+            "role": "Marketing"
+        }
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",

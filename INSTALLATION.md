@@ -1,8 +1,8 @@
-# LegalDesk – Advocate / Law Firm Management System
+# thrumble.legal – Advocate / Law Firm Management System
 
-LegalDesk is a production-ready legal practice management system built with **Laravel 13**, **MySQL**, **Bootstrap 5**, **HTML**, **CSS**, and **JavaScript**.
+thrumble.legal is a production-ready legal practice management system built with **Laravel 13**, **MySQL**, **Bootstrap 5**, **HTML**, **CSS**, and **JavaScript**.
 
-> **Important Notice:** LegalDesk is a legal practice management tool, not a court filing or e-filing platform. It does not claim integration with Indian courts or eCourts.
+> **Important Notice:** thrumble.legal is a legal practice management tool, not a court filing or e-filing platform. It does not claim integration with Indian courts or eCourts.
 
 ---
 
@@ -10,7 +10,7 @@ LegalDesk is a production-ready legal practice management system built with **La
 
 1. **Dashboard**: Real-time summary of active cases, pending cases, today's court hearings, upcoming 7-day hearings, pending payments, recent activity logs, and a 6-month financial performance table.
 2. **Client Management**: Full CRUD for individual, corporate, organizational, and government clients with notes, case history, invoices, payment history, and documents.
-3. **Case Management**: Internal unique file numbers (`LD-YYYY-XXXX`), court & category classification, CNR/registration numbers, plaintiff/defendant/opposite counsel details, presiding judge, status transitions, and attachments.
+3. **Case Management**: Internal unique file numbers (`TL-YYYY-XXXX`), court & category classification, CNR/registration numbers, plaintiff/defendant/opposite counsel details, presiding judge, status transitions, and attachments.
 4. **Hearing Management**: Daily cause list (`Today`, `Upcoming`, `All`, `Past`), hearing purpose, proceedings summary, judicial orders, and automatic syncing of the case's next hearing date.
 5. **Task Management**: Case-linked or general tasks, due dates, priority levels (`low`, `medium`, `high`, `urgent`), completion toggling, and staff assignment.
 6. **Document Management**: Upload, categorize, preview in-browser, download, and delete legal documents (`pleading`, `petition`, `evidence`, `court_order`, `vakalatnama`, `client_kyc`, `agreement`, `affidavit`).
@@ -37,7 +37,7 @@ LegalDesk is a production-ready legal practice management system built with **La
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
    DB_PORT=3306
-   DB_DATABASE=advocate_legaldesk
+   DB_DATABASE=thrumble_legal
    DB_USERNAME=root
    DB_PASSWORD=
    ```
@@ -48,7 +48,7 @@ LegalDesk is a production-ready legal practice management system built with **La
    ```
 
 3. **Create Database**
-   Create the MySQL database `advocate_legaldesk` (`utf8mb4_unicode_ci`).
+   Create the MySQL database `thrumble_legal` (`utf8mb4_unicode_ci`).
 
 4. **Run Migrations & Seed Demo Data**
    ```sh
@@ -70,5 +70,12 @@ LegalDesk is a production-ready legal practice management system built with **La
 
 ## Default Demo Credentials
 
-- **Email:** `advocate@legaldesk.test`
+- **Email:** `advocate@thrumble.legal`
 - **Password:** `password`
+
+---
+
+## Credits
+
+- **Developer Credits:** [Attrix Technologies](https://www.attrixtech.com)
+- **Marketing Credits:** [Infusionn Pvt. Ltd.](https://www.infusionn.in)

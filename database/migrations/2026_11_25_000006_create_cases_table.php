@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('cases', function (Blueprint $table) {
             $table->id();
-            $table->string('case_number', 60)->unique(); // Internal tracking number e.g. LD-2026-0001
+            $table->string('case_number', 60)->unique(); // Internal tracking number e.g. TL-2026-0001
             $table->string('case_title', 200);
             $table->foreignId('client_id')->constrained('clients')->onDelete('cascade');
             $table->foreignId('case_category_id')->nullable()->constrained('case_categories')->nullOnDelete();

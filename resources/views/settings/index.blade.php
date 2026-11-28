@@ -24,7 +24,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Chamber / Law Firm Name <span class="text-danger">*</span></label>
-                            <input type="text" name="firm_name" class="form-control" value="{{ old('firm_name', $settings['firm_name'] ?? 'LegalDesk') }}" required>
+                            <input type="text" name="firm_name" class="form-control" value="{{ old('firm_name', $settings['firm_name'] ?? 'thrumble.legal') }}" required>
                         </div>
                     </div>
 

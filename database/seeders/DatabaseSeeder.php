@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
         // 1. Users
         $advocate = User::create([
             'name' => 'Adv. Vikramaditya Sharma',
-            'email' => 'advocate@legaldesk.test',
+            'email' => 'advocate@thrumble.legal',
             'password' => Hash::make('password'),
             'role' => 'admin',
             'phone' => '+91 98100 11223',
@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
 
         $associate = User::create([
             'name' => 'Adv. Meera Nair',
-            'email' => 'meera@legaldesk.test',
+            'email' => 'meera@thrumble.legal',
             'password' => Hash::make('password'),
             'role' => 'advocate',
             'phone' => '+91 98100 44556',
@@ -48,15 +48,15 @@ class DatabaseSeeder extends Seeder
         // 2. Settings
         $defaultSettings = [
             'advocate_name' => 'Adv. Vikramaditya Sharma',
-            'firm_name' => 'Sharma & Associates Law Chambers',
+            'firm_name' => 'thrumble.legal',
             'enrollment_number' => 'D/2841/2012',
             'office_address' => 'Chamber No. 402, Lawyers Chambers Block-II, High Court Complex',
             'city' => 'New Delhi',
             'state' => 'Delhi',
             'postal_code' => '110003',
             'phone' => '+91 11 2338 4410',
-            'email' => 'chambers@sharmalegal.in',
-            'website' => 'www.sharmalegal.in',
+            'email' => 'chambers@thrumble.legal',
+            'website' => 'www.thrumble.legal',
             'currency_symbol' => '₹',
             'currency_code' => 'INR',
             'invoice_prefix' => 'INV',
@@ -175,7 +175,7 @@ class DatabaseSeeder extends Seeder
         // 6. Cases
         $casesData = [
             [
-                'case_number' => 'LD-' . date('Y') . '-0001',
+                'case_number' => 'TL-' . date('Y') . '-0001',
                 'case_title' => 'Rajeshwar Malhotra vs. Devendra Malhotra & Ors.',
                 'client_id' => $clients[0]->id,
                 'case_category_id' => $categories[4]->id, // Property
@@ -197,7 +197,7 @@ class DatabaseSeeder extends Seeder
                 'relief_sought' => '1/3rd share partition decree and ad-interim stay against third-party alienation.',
             ],
             [
-                'case_number' => 'LD-' . date('Y') . '-0002',
+                'case_number' => 'TL-' . date('Y') . '-0002',
                 'case_title' => 'Apex InfraTech Pvt. Ltd. vs. Metro Builders Consortium',
                 'client_id' => $clients[1]->id,
                 'case_category_id' => $categories[2]->id, // Corporate
@@ -219,7 +219,7 @@ class DatabaseSeeder extends Seeder
                 'relief_sought' => 'Admission of CIRP proceedings against Corporate Debtor.',
             ],
             [
-                'case_number' => 'LD-' . date('Y') . '-0003',
+                'case_number' => 'TL-' . date('Y') . '-0003',
                 'case_title' => 'Dr. Ananya Deshmukh vs. Dr. Siddharth Deshmukh',
                 'client_id' => $clients[2]->id,
                 'case_category_id' => $categories[3]->id, // Family
@@ -240,7 +240,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Matrimonial dispute and application for child custody & interim maintenance.',
             ],
             [
-                'case_number' => 'LD-' . date('Y') . '-0004',
+                'case_number' => 'TL-' . date('Y') . '-0004',
                 'case_title' => 'Horizon Logistics LLP vs. Zenith Cargo Agencies',
                 'client_id' => $clients[3]->id,
                 'case_category_id' => $categories[0]->id, // Civil
@@ -261,7 +261,7 @@ class DatabaseSeeder extends Seeder
                 'description' => 'Cheque bounce complaint for ₹18,50,000 dishonored due to insufficient funds.',
             ],
             [
-                'case_number' => 'LD-' . date('Y') . '-0005',
+                'case_number' => 'TL-' . date('Y') . '-0005',
                 'case_title' => 'State vs. Suresh Kumar Verma',
                 'client_id' => $clients[4]->id,
                 'case_category_id' => $categories[1]->id, // Criminal

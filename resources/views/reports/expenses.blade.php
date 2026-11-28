@@ -47,7 +47,7 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><strong>{{ \App\Models\Setting::get('firm_name', 'LegalDesk') }}</strong> &mdash; Expenses ({{ $expenses->count() }} vouchers)</span>
+        <span><strong>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</strong> &mdash; Expenses ({{ $expenses->count() }} vouchers)</span>
         <span class="fw-bold text-danger">Total Expenses: {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($totalExpenses, 2) }}</span>
     </div>
     <div class="card-body p-0">

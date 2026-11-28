@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - {{ \App\Models\Setting::get('firm_name', 'LegalDesk') }}</title>
+    <title>@yield('title', 'Dashboard') - {{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</title>
 
     <!-- Bootstrap 5 & Icons -->
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}">
@@ -276,9 +276,26 @@
             }
         }
 
+        .app-footer {
+            background: #ffffff;
+            border-top: 1px solid var(--card-border);
+            padding: 12px 20px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+        .app-footer a {
+            color: var(--text-dark);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .app-footer a:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
         /* Print Style */
         @media print {
-            #sidebar-wrapper, .topbar, .btn-print, .no-print, .alert {
+            #sidebar-wrapper, .topbar, .app-footer, .btn-print, .no-print, .alert {
                 display: none !important;
             }
             #content-wrapper {
@@ -308,7 +325,7 @@
     <nav id="sidebar-wrapper">
         <a href="{{ route('dashboard') }}" class="sidebar-brand">
             <i class="bi bi-briefcase-fill"></i>
-            <span>{{ \App\Models\Setting::get('firm_name', 'LegalDesk') }}</span>
+            <span>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</span>
         </a>
 
         <ul class="sidebar-nav">
@@ -498,6 +515,16 @@
 
             @yield('content')
         </main>
+
+        <!-- Footer -->
+        <footer class="app-footer no-print d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>&copy; {{ date('Y') }} <strong>thrumble.legal</strong>. All rights reserved.</div>
+            <div>
+                Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer">Attrix Technologies</a>
+                &middot;
+                Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer">Infusionn Pvt. Ltd.</a>
+            </div>
+        </footer>
     </div>
 
     <!-- Bootstrap 5 Bundle JS -->

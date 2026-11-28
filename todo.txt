@@ -1,4 +1,4 @@
-# Build Advocate / Law Firm Manager – LegalDesk
+# Build Advocate / Law Firm Manager – thrumble.legal
 
 Develop a complete, production-ready Advocate / Law Firm Management System using Laravel, MySQL, Bootstrap 5, HTML, CSS and JavaScript.
 

@@ -45,16 +45,16 @@ class LegalCase extends Model
     {
         $year = date('Y');
         $last = self::withTrashed()
-            ->where('case_number', 'LIKE', "LD-{$year}-%")
+            ->where('case_number', 'LIKE', "TL-{$year}-%")
             ->orderBy('id', 'desc')
             ->first();
 
         $number = 1;
-        if ($last && preg_match("/LD-{$year}-(\d+)/", $last->case_number, $matches)) {
+        if ($last && preg_match("/TL-{$year}-(\d+)/", $last->case_number, $matches)) {
             $number = intval($matches[1]) + 1;
         }
 
-        return sprintf("LD-%s-%04d", $year, $number);
+        return sprintf("TL-%s-%04d", $year, $number);
     }
 
     public function client()

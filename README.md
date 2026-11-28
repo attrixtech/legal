@@ -1,8 +1,8 @@
-# WeBotApp LegalDesk – Advocate & Law Firm Management System
+# thrumble.legal – Advocate & Law Firm Management System
 
 A clean, modern, and production-ready **Advocate & Law Firm Practice Management System** built with **Laravel 13**, **MySQL**, **Bootstrap 5**, **HTML**, **CSS**, and **JavaScript**.
 
-> **Note:** LegalDesk is a legal practice management tool designed for chambers and law offices—it is not a court filing or e-filing platform and does not claim integration with Indian courts or eCourts.
+> **Note:** thrumble.legal is a legal practice management tool designed for chambers and law offices—it is not a court filing or e-filing platform and does not claim integration with Indian courts or eCourts.
 
 ---
 
@@ -10,7 +10,7 @@ A clean, modern, and production-ready **Advocate & Law Firm Practice Management 
 
 - **Dashboard**: Real-time overview of active cases, today's court hearings, upcoming 7-day hearings, overdue/pending invoices, pending tasks, recent activity logs, and a 6-month financial performance summary.
 - **Client Management**: Full CRUD for Individual, Corporate, Organization, and Government clients with auto-generated client codes (`CLI-YYYY-XXXX`), search/filtering, soft deletes, and a tabbed client profile (cases, invoices, payment history, and documents).
-- **Case Management**: End-to-end litigation tracking with unique internal file numbers (`LD-YYYY-XXXX`), court & category classification, registration & CNR numbers, plaintiff/defendant/opposite counsel details, presiding judge, status & stage transitions, and attachments.
+- **Case Management**: End-to-end litigation tracking with unique internal file numbers (`TL-YYYY-XXXX`), court & category classification, registration & CNR numbers, plaintiff/defendant/opposite counsel details, presiding judge, status & stage transitions, and attachments.
 - **Hearing Management**: Daily cause list (`Today`, `Upcoming`, `All`, `Past`), hearing purpose, proceedings summary, judicial orders, and automatic syncing of each case's next hearing date.
 - **Task Management**: Case-linked and general tasks with due dates, priority levels (`low`, `medium`, `high`, `urgent`), staff assignment, and one-click completion toggling.
 - **Document Management**: Categorized legal document repository (`pleading`, `petition`, `evidence`, `court_order`, `vakalatnama`, `client_kyc`, `agreement`, `affidavit`, `misc`) with file validation, in-browser preview, and secure download.
@@ -45,8 +45,8 @@ A clean, modern, and production-ready **Advocate & Law Firm Practice Management 
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/webotapp-academy/law-firm-mgt-software.git
-   cd law-firm-mgt-software
+   git clone <repository-url> thrumble-legal
+   cd thrumble-legal
    ```
 
 2. **Install PHP dependencies**
@@ -64,7 +64,7 @@ A clean, modern, and production-ready **Advocate & Law Firm Practice Management 
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
    DB_PORT=3306
-   DB_DATABASE=advocate_legaldesk
+   DB_DATABASE=thrumble_legal
    DB_USERNAME=root
    DB_PASSWORD=
    ```
@@ -85,7 +85,7 @@ A clean, modern, and production-ready **Advocate & Law Firm Practice Management 
 
 ## Default Demo Credentials
 
-- **Email:** `advocate@legaldesk.test`
+- **Email:** `advocate@thrumble.legal`
 - **Password:** `password`
 
 ---
@@ -93,5 +93,12 @@ A clean, modern, and production-ready **Advocate & Law Firm Practice Management 
 ## Running Tests
 
 ```bash
-php artisan test tests/Feature/LegalDeskTest.php
+php artisan test tests/Feature/ThrumbleLegalTest.php
 ```
+
+---
+
+## Credits
+
+- **Developer Credits:** [Attrix Technologies](https://www.attrixtech.com)
+- **Marketing Credits:** [Infusionn Pvt. Ltd.](https://www.infusionn.in)

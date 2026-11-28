@@ -14,7 +14,7 @@ use App\Models\Task;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 
-class LegalDeskTest extends TestCase
+class ThrumbleLegalTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -26,7 +26,7 @@ class LegalDeskTest extends TestCase
 
     protected function getAdvocateUser(): User
     {
-        return User::where('email', 'advocate@legaldesk.test')->firstOrFail();
+        return User::where('email', 'advocate@thrumble.legal')->firstOrFail();
     }
 
     public function test_unauthenticated_user_is_redirected_to_login(): void
@@ -41,6 +41,11 @@ class LegalDeskTest extends TestCase
 
         $response = $this->actingAs($user)->get('/');
         $response->assertStatus(200);
+        $response->assertSee('thrumble.legal');
+        $response->assertSee('Attrix Technologies');
+        $response->assertSee('https://www.attrixtech.com');
+        $response->assertSee('Infusionn Pvt. Ltd.');
+        $response->assertSee('https://www.infusionn.in');
         $response->assertSee('Advocate Practice Overview');
         $response->assertSee("Today's Court Hearings", false);
     }
@@ -79,7 +84,7 @@ class LegalDeskTest extends TestCase
 
         $case = LegalCase::where('case_title', 'Sample Writ Petition Test')->first();
         $this->assertNotNull($case);
-        $this->assertStringStartsWith('LD-', $case->case_number);
+        $this->assertStringStartsWith('TL-', $case->case_number);
         $response->assertRedirect(route('cases.show', $case->id));
 
         $nextDate = now()->addDays(10)->toDateString();

@@ -57,7 +57,7 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><strong>{{ \App\Models\Setting::get('firm_name', 'LegalDesk') }}</strong> &mdash; Month-by-Month Profit & Loss ({{ $year }})</span>
+        <span><strong>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</strong> &mdash; Month-by-Month Profit & Loss ({{ $year }})</span>
         <span class="text-muted small">Generated: {{ date('d M Y') }}</span>
     </div>
     <div class="card-body p-0">
