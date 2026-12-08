@@ -134,7 +134,7 @@
                     </select>
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label">Agreed Fee ({{ \App\Models\Setting::get('currency_symbol', '₹') }})</label>
+                    <label class="form-label">Agreed Fee ({{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }})</label>
                     <input type="number" step="0.01" name="total_agreed_fee" class="form-control" value="{{ old('total_agreed_fee', $case->total_agreed_fee) }}">
                 </div>
             </div>

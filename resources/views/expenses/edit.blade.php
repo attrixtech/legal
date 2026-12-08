@@ -50,7 +50,7 @@
 
             <div class="row g-3 mb-3">
                 <div class="col-md-3">
-                    <label class="form-label">Amount ({{ \App\Models\Setting::get('currency_symbol', '₹') }}) <span class="text-danger">*</span></label>
+                    <label class="form-label">Amount ({{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}) <span class="text-danger">*</span></label>
                     <input type="number" step="0.01" min="0.01" name="amount" class="form-control fw-bold text-danger" value="{{ old('amount', $expense->amount) }}" required>
                 </div>
                 <div class="col-md-3">

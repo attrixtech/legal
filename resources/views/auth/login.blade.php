@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In - thrumble.legal</title>
+    <title>Sign In - {{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</title>
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
     <style>
@@ -47,8 +47,8 @@
             <div class="brand-badge">
                 <i class="bi bi-briefcase-fill"></i>
             </div>
-            <h5 class="fw-bold text-dark mb-1">{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</h5>
-            <div class="text-muted small">Advocate Practice Management System</div>
+            <h5 class="fw-bold text-dark mb-1">{{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</h5>
+            <div class="text-muted small">{{ config('branding.tagline') }}</div>
         </div>
 
         @if(session('info'))
@@ -71,7 +71,7 @@
                 <label for="email" class="form-label fw-semibold text-secondary">Email Address</label>
                 <div class="input-group">
                     <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-envelope"></i></span>
-                    <input type="email" name="email" id="email" class="form-control border-start-0" value="{{ old('email', 'advocate@thrumble.legal') }}" required autofocus>
+                    <input type="email" name="email" id="email" class="form-control border-start-0" value="{{ old('email', \App\Support\CountryProfile::demoEmail('advocate')) }}" required autofocus>
                 </div>
             </div>
 
@@ -97,13 +97,31 @@
 
         <div class="mt-4 pt-3 border-top text-center text-muted small">
             <div><strong>Default Demo Credentials:</strong></div>
-            <code>advocate@thrumble.legal</code> / <code>password</code>
+            <code>{{ \App\Support\CountryProfile::demoEmail('advocate') }}</code> / <code>password</code>
         </div>
 
-        <div class="mt-3 pt-2 border-top text-center text-muted" style="font-size: 11px;">
-            <div>Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-medium text-secondary">Attrix Technologies</a></div>
-            <div>Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-medium text-secondary">Infusionn Pvt. Ltd.</a></div>
-        </div>
+        @if(config('branding.footer.show_credits') && (filled(config('branding.footer.credit_text')) || filled(config('branding.footer.secondary_credit_text'))))
+            <div class="mt-3 pt-2 border-top text-center text-muted" style="font-size: 11px;">
+                @if(filled(config('branding.footer.credit_text')))
+                    <div>
+                        @if(filled(config('branding.footer.credit_url')))
+                            <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-medium text-secondary">{{ config('branding.footer.credit_text') }}</a>
+                        @else
+                            <span class="fw-medium text-secondary">{{ config('branding.footer.credit_text') }}</span>
+                        @endif
+                    </div>
+                @endif
+                @if(filled(config('branding.footer.secondary_credit_text')))
+                    <div>
+                        @if(filled(config('branding.footer.secondary_credit_url')))
+                            <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-medium text-secondary">{{ config('branding.footer.secondary_credit_text') }}</a>
+                        @else
+                            <span class="fw-medium text-secondary">{{ config('branding.footer.secondary_credit_text') }}</span>
+                        @endif
+                    </div>
+                @endif
+            </div>
+        @endif
     </div>
 </body>
 </html>

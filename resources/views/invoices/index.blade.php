@@ -25,7 +25,7 @@
             <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-receipt"></i></div>
             <div>
                 <div class="stat-label">Total Invoiced</div>
-                <div class="stat-value">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($totalInvoiced, 2) }}</div>
+                <div class="stat-value">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($totalInvoiced, 2) }}</div>
             </div>
         </div>
     </div>
@@ -34,7 +34,7 @@
             <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-check2-circle"></i></div>
             <div>
                 <div class="stat-label">Total Collected</div>
-                <div class="stat-value text-success">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($totalCollected, 2) }}</div>
+                <div class="stat-value text-success">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($totalCollected, 2) }}</div>
             </div>
         </div>
     </div>
@@ -43,7 +43,7 @@
             <div class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-clock-history"></i></div>
             <div>
                 <div class="stat-label">Total Outstanding Dues</div>
-                <div class="stat-value text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($totalOutstanding, 2) }}</div>
+                <div class="stat-value text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($totalOutstanding, 2) }}</div>
             </div>
         </div>
     </div>
@@ -137,10 +137,10 @@
                                 @endif
                             </td>
                             <td class="text-end fw-semibold">
-                                {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($inv->total_amount, 2) }}
+                                {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($inv->total_amount, 2) }}
                             </td>
                             <td class="text-end fw-bold {{ $inv->balance_amount > 0 ? 'text-danger' : 'text-success' }}">
-                                {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($inv->balance_amount, 2) }}
+                                {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($inv->balance_amount, 2) }}
                             </td>
                             <td>
                                 @if($inv->status === 'paid')

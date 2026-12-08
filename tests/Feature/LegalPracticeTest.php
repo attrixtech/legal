@@ -11,10 +11,11 @@ use App\Models\Invoice;
 use App\Models\Payment;
 use App\Models\Expense;
 use App\Models\Task;
+use App\Support\CountryProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 
-class ThrumbleLegalTest extends TestCase
+class LegalPracticeTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -26,7 +27,7 @@ class ThrumbleLegalTest extends TestCase
 
     protected function getAdvocateUser(): User
     {
-        return User::where('email', 'advocate@thrumble.legal')->firstOrFail();
+        return User::where('email', CountryProfile::demoEmail('advocate'))->firstOrFail();
     }
 
     public function test_unauthenticated_user_is_redirected_to_login(): void
@@ -41,11 +42,7 @@ class ThrumbleLegalTest extends TestCase
 
         $response = $this->actingAs($user)->get('/');
         $response->assertStatus(200);
-        $response->assertSee('thrumble.legal');
-        $response->assertSee('Attrix Technologies');
-        $response->assertSee('https://www.attrixtech.com');
-        $response->assertSee('Infusionn Pvt. Ltd.');
-        $response->assertSee('https://www.infusionn.in');
+        $response->assertSee(config('branding.name'));
         $response->assertSee('Advocate Practice Overview');
         $response->assertSee("Today's Court Hearings", false);
     }

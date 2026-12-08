@@ -31,7 +31,7 @@
         <!-- Letterhead -->
         <div class="row border-bottom pb-3 mb-4 align-items-center">
             <div class="col-7">
-                <h4 class="fw-bold text-dark mb-1">{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</h4>
+                <h4 class="fw-bold text-dark mb-1">{{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</h4>
                 <div class="text-secondary small">
                     {{ \App\Models\Setting::get('advocate_name', 'Advocate') }}
                     @if(\App\Models\Setting::get('enrollment_number'))
@@ -39,14 +39,18 @@
                     @endif
                 </div>
                 <div class="text-muted small mt-1">
-                    {{ \App\Models\Setting::get('office_address', 'Chamber Address') }}
-                    {{ \App\Models\Setting::get('city') ? ', ' . \App\Models\Setting::get('city') : '' }}
-                    {{ \App\Models\Setting::get('state') ? ', ' . \App\Models\Setting::get('state') : '' }}
-                    {{ \App\Models\Setting::get('postal_code') ? ' - ' . \App\Models\Setting::get('postal_code') : '' }}
+                    {{ \App\Models\Setting::get('office_address', \App\Support\CountryProfile::street()) }}
+                    {{ \App\Models\Setting::get('city', \App\Support\CountryProfile::city()) ? ', ' . \App\Models\Setting::get('city', \App\Support\CountryProfile::city()) : '' }}
+                    {{ \App\Models\Setting::get('state', \App\Support\CountryProfile::state()) ? ', ' . \App\Models\Setting::get('state', \App\Support\CountryProfile::state()) : '' }}
+                    {{ \App\Models\Setting::get('postal_code', \App\Support\CountryProfile::postalCode()) ? ' - ' . \App\Models\Setting::get('postal_code', \App\Support\CountryProfile::postalCode()) : '' }}
                 </div>
                 <div class="text-muted small">
-                    @if(\App\Models\Setting::get('phone')) Ph: {{ \App\Models\Setting::get('phone') }} @endif
-                    @if(\App\Models\Setting::get('email')) &bull; Email: {{ \App\Models\Setting::get('email') }} @endif
+                    @php
+                        $firmPhone = \App\Models\Setting::get('phone', \App\Support\CountryProfile::phone());
+                        $firmEmail = \App\Models\Setting::get('email', \App\Support\CountryProfile::brandEmail('billing'));
+                    @endphp
+                    @if($firmPhone) Ph: {{ $firmPhone }} @endif
+                    @if($firmEmail) &bull; Email: {{ $firmEmail }} @endif
                 </div>
             </div>
             <div class="col-5 text-end">
@@ -83,7 +87,7 @@
                     <div class="small text-muted">Ph: {{ $invoice->client->phone }}</div>
                 @endif
                 @if($invoice->client && $invoice->client->tax_id)
-                    <div class="small text-muted">Tax ID / GSTIN: {{ $invoice->client->tax_id }}</div>
+                    <div class="small text-muted">{{ \App\Support\CountryProfile::taxIdLabel() }}: {{ $invoice->client->tax_id }}</div>
                 @endif
             </div>
             <div class="col-6 text-end">
@@ -116,7 +120,7 @@
                         </td>
                         <td class="py-3">{{ ucfirst(str_replace('_', ' ', $invoice->fee_type)) }}</td>
                         <td class="text-end py-3 fw-semibold">
-                            {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($invoice->subtotal, 2) }}
+                            {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($invoice->subtotal, 2) }}
                         </td>
                     </tr>
                 </tbody>
@@ -129,31 +133,31 @@
                 <table class="table table-sm table-borderless">
                     <tr>
                         <td class="text-muted">Subtotal:</td>
-                        <td class="text-end fw-semibold">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($invoice->subtotal, 2) }}</td>
+                        <td class="text-end fw-semibold">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($invoice->subtotal, 2) }}</td>
                     </tr>
                     @if($invoice->tax_amount > 0)
                         <tr>
-                            <td class="text-muted">Tax ({{ $invoice->tax_percentage }}%):</td>
-                            <td class="text-end">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($invoice->tax_amount, 2) }}</td>
+                            <td class="text-muted">{{ \App\Support\CountryProfile::taxLabel() }} ({{ $invoice->tax_percentage }}%):</td>
+                            <td class="text-end">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($invoice->tax_amount, 2) }}</td>
                         </tr>
                     @endif
                     @if($invoice->discount_amount > 0)
                         <tr>
                             <td class="text-muted">Discount:</td>
-                            <td class="text-end text-success">-{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($invoice->discount_amount, 2) }}</td>
+                            <td class="text-end text-success">-{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($invoice->discount_amount, 2) }}</td>
                         </tr>
                     @endif
                     <tr class="border-top">
                         <td class="fw-bold text-dark">Total Invoice Amount:</td>
-                        <td class="text-end fw-bold text-dark fs-6">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($invoice->total_amount, 2) }}</td>
+                        <td class="text-end fw-bold text-dark fs-6">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($invoice->total_amount, 2) }}</td>
                     </tr>
                     <tr>
                         <td class="text-success">Amount Paid:</td>
-                        <td class="text-end text-success fw-semibold">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($invoice->paid_amount, 2) }}</td>
+                        <td class="text-end text-success fw-semibold">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($invoice->paid_amount, 2) }}</td>
                     </tr>
                     <tr class="border-top">
                         <td class="fw-bold text-danger">Balance Due:</td>
-                        <td class="text-end fw-bold text-danger fs-6">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($invoice->balance_amount, 2) }}</td>
+                        <td class="text-end fw-bold text-danger fs-6">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($invoice->balance_amount, 2) }}</td>
                     </tr>
                 </table>
             </div>
@@ -181,7 +185,7 @@
                                 <td>{{ $pmt->payment_date->format('d M Y') }}</td>
                                 <td>{{ strtoupper($pmt->payment_method) }}</td>
                                 <td>{{ $pmt->transaction_reference ?: ($pmt->cheque_number ?: '—') }}</td>
-                                <td class="text-end text-success fw-semibold">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($pmt->amount, 2) }}</td>
+                                <td class="text-end text-success fw-semibold">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($pmt->amount, 2) }}</td>
                                 <td class="text-end no-print">
                                     <a href="{{ route('payments.receipt', $pmt->id) }}" class="btn btn-sm btn-link p-0">Print Receipt</a>
                                 </td>
@@ -195,10 +199,13 @@
         <!-- Footer -->
         <div class="border-top pt-3 d-flex justify-content-between align-items-end text-muted small">
             <div>
-                {{ \App\Models\Setting::get('receipt_footer_note', 'Thank you for your trust. Please quote invoice number when making payments.') }}
+                <div>{{ \App\Models\Setting::get('receipt_footer_note', 'Thank you for your trust. Please quote invoice number when making payments.') }}</div>
+                @if(filled(config('branding.powered_by')))
+                    <div class="mt-1">{{ config('branding.powered_by') }}</div>
+                @endif
             </div>
             <div class="text-end">
-                <div class="mb-3">For <strong>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</strong></div>
+                <div class="mb-3">For <strong>{{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</strong></div>
                 <div class="border-top pt-1 px-3">Authorized Signatory</div>
             </div>
         </div>

@@ -31,7 +31,7 @@
         <div class="card stat-card mb-0">
             <div>
                 <div class="stat-label">Annual Gross Collections ({{ $year }})</div>
-                <div class="stat-value text-success">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($annualIncome, 2) }}</div>
+                <div class="stat-value text-success">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($annualIncome, 2) }}</div>
             </div>
         </div>
     </div>
@@ -39,7 +39,7 @@
         <div class="card stat-card mb-0">
             <div>
                 <div class="stat-label">Annual Practice Expenses ({{ $year }})</div>
-                <div class="stat-value text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($annualExpense, 2) }}</div>
+                <div class="stat-value text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($annualExpense, 2) }}</div>
             </div>
         </div>
     </div>
@@ -48,7 +48,7 @@
             <div>
                 <div class="stat-label">Net Annual Practice Profit ({{ $year }})</div>
                 <div class="stat-value {{ $annualProfit >= 0 ? 'text-primary' : 'text-danger' }}">
-                    {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($annualProfit, 2) }}
+                    {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($annualProfit, 2) }}
                 </div>
             </div>
         </div>
@@ -57,7 +57,7 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><strong>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</strong> &mdash; Month-by-Month Profit & Loss ({{ $year }})</span>
+        <span><strong>{{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</strong> &mdash; Month-by-Month Profit & Loss ({{ $year }})</span>
         <span class="text-muted small">Generated: {{ date('d M Y') }}</span>
     </div>
     <div class="card-body p-0">
@@ -75,10 +75,10 @@
                     @foreach($monthsData as $row)
                         <tr>
                             <td class="fw-semibold">{{ $row['month_name'] }} {{ $year }}</td>
-                            <td class="text-end text-success fw-semibold">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($row['income'], 2) }}</td>
-                            <td class="text-end text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($row['expense'], 2) }}</td>
+                            <td class="text-end text-success fw-semibold">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($row['income'], 2) }}</td>
+                            <td class="text-end text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($row['expense'], 2) }}</td>
                             <td class="text-end fw-bold {{ $row['profit'] >= 0 ? 'text-primary' : 'text-danger' }}">
-                                {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($row['profit'], 2) }}
+                                {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($row['profit'], 2) }}
                             </td>
                         </tr>
                     @endforeach
@@ -86,10 +86,10 @@
                 <tfoot class="table-light">
                     <tr>
                         <th>Total {{ $year }}</th>
-                        <th class="text-end text-success">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($annualIncome, 2) }}</th>
-                        <th class="text-end text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($annualExpense, 2) }}</th>
+                        <th class="text-end text-success">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($annualIncome, 2) }}</th>
+                        <th class="text-end text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($annualExpense, 2) }}</th>
                         <th class="text-end {{ $annualProfit >= 0 ? 'text-primary' : 'text-danger' }}">
-                            {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($annualProfit, 2) }}
+                            {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($annualProfit, 2) }}
                         </th>
                     </tr>
                 </tfoot>

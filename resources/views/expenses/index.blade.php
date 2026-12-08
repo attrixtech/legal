@@ -20,7 +20,7 @@
             <div class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-wallet2"></i></div>
             <div>
                 <div class="stat-label">Filtered Total Expenses</div>
-                <div class="stat-value text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($totalExpenses, 2) }}</div>
+                <div class="stat-value text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($totalExpenses, 2) }}</div>
             </div>
         </div>
     </div>
@@ -29,7 +29,7 @@
             <div class="stat-icon bg-info-subtle text-info"><i class="bi bi-receipt"></i></div>
             <div>
                 <div class="stat-label">Client-Billable Expenses</div>
-                <div class="stat-value text-info">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($billableTotal, 2) }}</div>
+                <div class="stat-value text-info">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($billableTotal, 2) }}</div>
             </div>
         </div>
     </div>
@@ -125,7 +125,7 @@
                                 </span>
                             </td>
                             <td class="text-end fw-bold text-danger">
-                                {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($exp->amount, 2) }}
+                                {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($exp->amount, 2) }}
                             </td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm">

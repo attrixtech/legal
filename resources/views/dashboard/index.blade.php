@@ -63,7 +63,7 @@
             </div>
             <div>
                 <div class="stat-label">Month Collections</div>
-                <div class="stat-value">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($monthCollections, 0) }}</div>
+                <div class="stat-value">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($monthCollections, 0) }}</div>
             </div>
         </div>
     </div>
@@ -216,7 +216,7 @@
         <div class="card mb-0">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="bi bi-bar-chart-line text-primary me-2"></i> Monthly Financial Performance (Last 6 Months)</span>
-                <span class="text-muted small">Currency: {{ \App\Models\Setting::get('currency_symbol', '₹') }}</span>
+                <span class="text-muted small">Currency: {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}</span>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -234,13 +234,13 @@
                                 <tr>
                                     <td class="fw-semibold">{{ $trend['month'] }}</td>
                                     <td class="text-end text-success fw-semibold">
-                                        {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($trend['income'], 2) }}
+                                        {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($trend['income'], 2) }}
                                     </td>
                                     <td class="text-end text-danger">
-                                        {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($trend['expense'], 2) }}
+                                        {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($trend['expense'], 2) }}
                                     </td>
                                     <td class="text-end {{ $trend['profit'] >= 0 ? 'text-primary' : 'text-danger' }} fw-bold">
-                                        {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($trend['profit'], 2) }}
+                                        {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($trend['profit'], 2) }}
                                     </td>
                                 </tr>
                             @endforeach
@@ -249,7 +249,7 @@
                 </div>
             </div>
             <div class="card-footer bg-light d-flex justify-content-between align-items-center py-2">
-                <span class="text-muted small">Total Pending Fees to Recover: <strong class="text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($totalPendingBalance, 2) }}</strong></span>
+                <span class="text-muted small">Total Pending Fees to Recover: <strong class="text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($totalPendingBalance, 2) }}</strong></span>
                 <a href="{{ route('reports.profit') }}" class="small fw-semibold text-decoration-none">Full Income & Profit Report &rarr;</a>
             </div>
         </div>
@@ -280,7 +280,7 @@
                                         <div class="text-secondary small">{{ $inv->client->name ?? 'Client' }} &bull; {{ $inv->title }}</div>
                                     </div>
                                     <div class="text-end">
-                                        <div class="fw-bold text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($inv->balance_amount, 2) }}</div>
+                                        <div class="fw-bold text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($inv->balance_amount, 2) }}</div>
                                         <a href="{{ route('payments.create', ['invoice_id' => $inv->id]) }}" class="btn btn-sm btn-outline-success py-0 px-2 mt-1" style="font-size: 11px;">
                                             <i class="bi bi-cash"></i> Collect
                                         </a>

@@ -66,20 +66,20 @@
 
             <div class="row g-3 mb-3">
                 <div class="col-md-3">
-                    <label class="form-label">Subtotal Amount ({{ \App\Models\Setting::get('currency_symbol', '₹') }}) <span class="text-danger">*</span></label>
+                    <label class="form-label">Subtotal Amount ({{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}) <span class="text-danger">*</span></label>
                     <input type="number" step="0.01" name="subtotal" id="subtotal" class="form-control" value="{{ old('subtotal', '0.00') }}" required oninput="calculateTotal()">
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label">Tax / GST (%)</label>
+                    <label class="form-label">{{ \App\Support\CountryProfile::taxLabel() }} (%)</label>
                     <input type="number" step="0.01" name="tax_percentage" id="tax_percentage" class="form-control" value="{{ old('tax_percentage', '0.00') }}" oninput="calculateTotal()">
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label">Discount Amount ({{ \App\Models\Setting::get('currency_symbol', '₹') }})</label>
+                    <label class="form-label">Discount Amount ({{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }})</label>
                     <input type="number" step="0.01" name="discount_amount" id="discount_amount" class="form-control" value="{{ old('discount_amount', '0.00') }}" oninput="calculateTotal()">
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">Calculated Net Total</label>
-                    <input type="text" id="calculated_total" class="form-control bg-light fw-bold text-primary" readonly value="{{ \App\Models\Setting::get('currency_symbol', '₹') }}0.00">
+                    <input type="text" id="calculated_total" class="form-control bg-light fw-bold text-primary" readonly value="{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}0.00">
                 </div>
             </div>
 
@@ -118,7 +118,7 @@
         const tax = (subtotal * taxRate) / 100;
         const total = Math.max(0, (subtotal + tax) - discount);
 
-        const symbol = "{{ \App\Models\Setting::get('currency_symbol', '₹') }}";
+        const symbol = "{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}";
         document.getElementById('calculated_total').value = symbol + total.toFixed(2);
     }
     calculateTotal();

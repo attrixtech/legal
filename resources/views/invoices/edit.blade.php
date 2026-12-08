@@ -47,15 +47,15 @@
 
             <div class="row g-3 mb-3">
                 <div class="col-md-3">
-                    <label class="form-label">Subtotal ({{ \App\Models\Setting::get('currency_symbol', '₹') }}) <span class="text-danger">*</span></label>
+                    <label class="form-label">Subtotal ({{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}) <span class="text-danger">*</span></label>
                     <input type="number" step="0.01" name="subtotal" id="subtotal" class="form-control" value="{{ old('subtotal', $invoice->subtotal) }}" required oninput="calculateTotal()">
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label">Tax (%)</label>
+                    <label class="form-label">{{ \App\Support\CountryProfile::taxLabel() }} (%)</label>
                     <input type="number" step="0.01" name="tax_percentage" id="tax_percentage" class="form-control" value="{{ old('tax_percentage', $invoice->tax_percentage) }}" oninput="calculateTotal()">
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label">Discount ({{ \App\Models\Setting::get('currency_symbol', '₹') }})</label>
+                    <label class="form-label">Discount ({{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }})</label>
                     <input type="number" step="0.01" name="discount_amount" id="discount_amount" class="form-control" value="{{ old('discount_amount', $invoice->discount_amount) }}" oninput="calculateTotal()">
                 </div>
                 <div class="col-md-3">
@@ -97,7 +97,7 @@
         const discount = parseFloat(document.getElementById('discount_amount').value) || 0;
         const tax = (subtotal * taxRate) / 100;
         const total = Math.max(0, (subtotal + tax) - discount);
-        const symbol = "{{ \App\Models\Setting::get('currency_symbol', '₹') }}";
+        const symbol = "{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}";
         document.getElementById('calculated_total').value = symbol + total.toFixed(2);
     }
     calculateTotal();

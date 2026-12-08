@@ -43,7 +43,7 @@
                                 data-client="{{ $inv->client_id }}"
                                 data-case="{{ $inv->case_id }}"
                                 {{ (old('invoice_id', $selectedInvoiceId) == $inv->id) ? 'selected' : '' }}>
-                                {{ $inv->invoice_number }} - {{ $inv->client->name ?? '' }} (Due: {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($inv->balance_amount, 2) }})
+                                {{ $inv->invoice_number }} - {{ $inv->client->name ?? '' }} (Due: {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($inv->balance_amount, 2) }})
                             </option>
                         @endforeach
                     </select>
@@ -63,7 +63,7 @@
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">Amount Received ({{ \App\Models\Setting::get('currency_symbol', '₹') }}) <span class="text-danger">*</span></label>
+                    <label class="form-label">Amount Received ({{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}) <span class="text-danger">*</span></label>
                     <input type="number" step="0.01" min="0.01" name="amount" id="amountInput" class="form-control fw-bold text-success" value="{{ old('amount', $prefillInvoice ? $prefillInvoice->balance_amount : '') }}" required placeholder="0.00">
                 </div>
                 <div class="col-md-4">

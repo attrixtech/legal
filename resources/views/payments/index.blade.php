@@ -18,7 +18,7 @@
     <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-cash-stack"></i></div>
     <div>
         <div class="stat-label">Total Verified Collections</div>
-        <div class="stat-value text-success">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($totalCollected, 2) }}</div>
+        <div class="stat-value text-success">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($totalCollected, 2) }}</div>
     </div>
 </div>
 
@@ -113,7 +113,7 @@
                                 @endif
                             </td>
                             <td class="text-end fw-bold text-success">
-                                {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($pmt->amount, 2) }}
+                                {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($pmt->amount, 2) }}
                             </td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm">

@@ -58,7 +58,7 @@
                     <input type="text" name="company_name" class="form-control" value="{{ old('company_name', $client->company_name) }}">
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">PAN / GST / Tax ID Number</label>
+                    <label class="form-label">{{ \App\Support\CountryProfile::taxIdLabel() }} / Tax ID Number</label>
                     <input type="text" name="tax_id" class="form-control" value="{{ old('tax_id', $client->tax_id) }}">
                 </div>
                 <div class="col-md-4">

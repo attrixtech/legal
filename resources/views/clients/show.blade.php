@@ -50,7 +50,7 @@
             <div class="stat-icon bg-info-subtle text-info"><i class="bi bi-receipt"></i></div>
             <div>
                 <div class="stat-label">Total Invoiced</div>
-                <div class="stat-value">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($client->total_billed, 2) }}</div>
+                <div class="stat-value">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($client->total_billed, 2) }}</div>
             </div>
         </div>
     </div>
@@ -59,7 +59,7 @@
             <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-check2-circle"></i></div>
             <div>
                 <div class="stat-label">Total Received</div>
-                <div class="stat-value">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($client->total_paid, 2) }}</div>
+                <div class="stat-value">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($client->total_paid, 2) }}</div>
             </div>
         </div>
     </div>
@@ -68,7 +68,7 @@
             <div class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-exclamation-circle"></i></div>
             <div>
                 <div class="stat-label">Outstanding Balance</div>
-                <div class="stat-value text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($client->outstanding_balance, 2) }}</div>
+                <div class="stat-value text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($client->outstanding_balance, 2) }}</div>
             </div>
         </div>
     </div>
@@ -100,7 +100,7 @@
                     @endif
 
                     @if($client->tax_id)
-                        <dt class="col-5 text-muted">Tax ID / GST:</dt>
+                        <dt class="col-5 text-muted">{{ \App\Support\CountryProfile::taxIdLabel() }}:</dt>
                         <dd class="col-7">{{ $client->tax_id }}</dd>
                     @endif
 
@@ -234,8 +234,8 @@
                                             </td>
                                             <td>{{ $inv->title }}</td>
                                             <td>{{ $inv->invoice_date->format('d M Y') }}</td>
-                                            <td class="text-end fw-semibold">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($inv->total_amount, 2) }}</td>
-                                            <td class="text-end text-danger fw-semibold">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($inv->balance_amount, 2) }}</td>
+                                            <td class="text-end fw-semibold">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($inv->total_amount, 2) }}</td>
+                                            <td class="text-end text-danger fw-semibold">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($inv->balance_amount, 2) }}</td>
                                             <td>
                                                 @if($inv->status === 'paid')
                                                     <span class="badge bg-success-subtle text-success">Paid</span>
@@ -280,7 +280,7 @@
                                             <td>{{ $pmt->payment_date->format('d M Y') }}</td>
                                             <td><span class="badge bg-light text-dark border">{{ strtoupper($pmt->payment_method) }}</span></td>
                                             <td>{{ $pmt->transaction_reference ?: ($pmt->cheque_number ? 'Chq: ' . $pmt->cheque_number : '—') }}</td>
-                                            <td class="text-end fw-bold text-success">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($pmt->amount, 2) }}</td>
+                                            <td class="text-end fw-bold text-success">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($pmt->amount, 2) }}</td>
                                             <td class="text-end">
                                                 <a href="{{ route('payments.receipt', $pmt->id) }}" class="btn btn-sm btn-outline-secondary py-0 px-2">
                                                     <i class="bi bi-printer"></i>

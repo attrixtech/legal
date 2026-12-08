@@ -20,8 +20,8 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><strong>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</strong> &mdash; Outstanding Receivables ({{ $invoices->count() }} invoices)</span>
-        <span class="fw-bold text-danger">Total Pending: {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($totalPending, 2) }}</span>
+        <span><strong>{{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</strong> &mdash; Outstanding Receivables ({{ $invoices->count() }} invoices)</span>
+        <span class="fw-bold text-danger">Total Pending: {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($totalPending, 2) }}</span>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -46,9 +46,9 @@
                             <td>{{ $inv->legalCase->case_number ?? '—' }}</td>
                             <td>{{ $inv->invoice_date->format('d M Y') }}</td>
                             <td>{{ $inv->due_date ? $inv->due_date->format('d M Y') : '—' }}</td>
-                            <td class="text-end">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($inv->total_amount, 2) }}</td>
-                            <td class="text-end text-success">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($inv->paid_amount, 2) }}</td>
-                            <td class="text-end fw-bold text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($inv->balance_amount, 2) }}</td>
+                            <td class="text-end">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($inv->total_amount, 2) }}</td>
+                            <td class="text-end text-success">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($inv->paid_amount, 2) }}</td>
+                            <td class="text-end fw-bold text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($inv->balance_amount, 2) }}</td>
                         </tr>
                     @empty
                         <tr><td colspan="8" class="text-center py-4 text-muted">No pending payments!</td></tr>

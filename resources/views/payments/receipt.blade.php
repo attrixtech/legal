@@ -21,7 +21,7 @@
         <!-- Header -->
         <div class="row border-bottom pb-3 mb-4 align-items-center">
             <div class="col-7">
-                <h4 class="fw-bold text-dark mb-1">{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</h4>
+                <h4 class="fw-bold text-dark mb-1">{{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</h4>
                 <div class="text-secondary small">
                     {{ \App\Models\Setting::get('advocate_name', 'Advocate') }}
                     @if(\App\Models\Setting::get('enrollment_number'))
@@ -29,12 +29,16 @@
                     @endif
                 </div>
                 <div class="text-muted small mt-1">
-                    {{ \App\Models\Setting::get('office_address', 'Chamber Address') }}
-                    {{ \App\Models\Setting::get('city') ? ', ' . \App\Models\Setting::get('city') : '' }}
+                    {{ \App\Models\Setting::get('office_address', \App\Support\CountryProfile::street()) }}
+                    {{ \App\Models\Setting::get('city', \App\Support\CountryProfile::city()) ? ', ' . \App\Models\Setting::get('city', \App\Support\CountryProfile::city()) : '' }}
                 </div>
                 <div class="text-muted small">
-                    @if(\App\Models\Setting::get('phone')) Ph: {{ \App\Models\Setting::get('phone') }} @endif
-                    @if(\App\Models\Setting::get('email')) &bull; {{ \App\Models\Setting::get('email') }} @endif
+                    @php
+                        $firmPhone = \App\Models\Setting::get('phone', \App\Support\CountryProfile::phone());
+                        $firmEmail = \App\Models\Setting::get('email', \App\Support\CountryProfile::brandEmail('billing'));
+                    @endphp
+                    @if($firmPhone) Ph: {{ $firmPhone }} @endif
+                    @if($firmEmail) &bull; {{ $firmEmail }} @endif
                 </div>
             </div>
             <div class="col-5 text-end">
@@ -57,7 +61,7 @@
                 <div class="col-md-5 text-md-end">
                     <div class="text-muted small">Amount Received:</div>
                     <div class="fw-bold fs-4 text-success">
-                        {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($payment->amount, 2) }}
+                        {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($payment->amount, 2) }}
                     </div>
                 </div>
             </div>
@@ -96,9 +100,9 @@
 
         @if($payment->invoice)
             <div class="alert alert-light border d-flex justify-content-between align-items-center py-2 px-3 mb-4 small">
-                <span>Invoice Total: <strong>{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($payment->invoice->total_amount, 2) }}</strong></span>
-                <span>Total Paid: <strong class="text-success">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($payment->invoice->paid_amount, 2) }}</strong></span>
-                <span>Remaining Balance: <strong class="text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($payment->invoice->balance_amount, 2) }}</strong></span>
+                <span>Invoice Total: <strong>{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($payment->invoice->total_amount, 2) }}</strong></span>
+                <span>Total Paid: <strong class="text-success">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($payment->invoice->paid_amount, 2) }}</strong></span>
+                <span>Remaining Balance: <strong class="text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($payment->invoice->balance_amount, 2) }}</strong></span>
             </div>
         @endif
 
@@ -107,9 +111,12 @@
             <div>
                 <div>Received by: {{ $payment->recipient->name ?? 'Authorized Staff' }}</div>
                 <div class="mt-1">{{ \App\Models\Setting::get('receipt_footer_note', 'Subject to realization of cheque/transfer.') }}</div>
+                @if(filled(config('branding.powered_by')))
+                    <div class="mt-1">{{ config('branding.powered_by') }}</div>
+                @endif
             </div>
             <div class="text-end">
-                <div class="mb-3">For <strong>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</strong></div>
+                <div class="mb-3">For <strong>{{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</strong></div>
                 <div class="border-top pt-1 px-4">Advocate / Authorized Signatory</div>
             </div>
         </div>

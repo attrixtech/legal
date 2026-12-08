@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'thrumble.legal'),
+    'name' => env('APP_NAME', 'Legal Practice Suite'),
 
     /*
     |--------------------------------------------------------------------------

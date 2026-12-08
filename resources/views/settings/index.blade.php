@@ -24,7 +24,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Chamber / Law Firm Name <span class="text-danger">*</span></label>
-                            <input type="text" name="firm_name" class="form-control" value="{{ old('firm_name', $settings['firm_name'] ?? 'thrumble.legal') }}" required>
+                            <input type="text" name="firm_name" class="form-control" value="{{ old('firm_name', $settings['firm_name'] ?? config('branding.name')) }}" required>
                         </div>
                     </div>
 
@@ -75,11 +75,11 @@
                     <div class="row g-3 mb-3">
                         <div class="col-md-3">
                             <label class="form-label">Currency Symbol <span class="text-danger">*</span></label>
-                            <input type="text" name="currency_symbol" class="form-control" value="{{ old('currency_symbol', $settings['currency_symbol'] ?? '₹') }}" required>
+                            <input type="text" name="currency_symbol" class="form-control" value="{{ old('currency_symbol', $settings['currency_symbol'] ?? \App\Support\CountryProfile::currencySymbol()) }}" required>
                         </div>
                         <div class="col-md-3">
                             <label class="form-label">Currency Code <span class="text-danger">*</span></label>
-                            <input type="text" name="currency_code" class="form-control" value="{{ old('currency_code', $settings['currency_code'] ?? 'INR') }}" required>
+                            <input type="text" name="currency_code" class="form-control" value="{{ old('currency_code', $settings['currency_code'] ?? \App\Support\CountryProfile::currencyCode()) }}" required>
                         </div>
                         <div class="col-md-3">
                             <label class="form-label">Invoice Prefix <span class="text-danger">*</span></label>

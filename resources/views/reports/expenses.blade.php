@@ -47,8 +47,8 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><strong>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</strong> &mdash; Expenses ({{ $expenses->count() }} vouchers)</span>
-        <span class="fw-bold text-danger">Total Expenses: {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($totalExpenses, 2) }}</span>
+        <span><strong>{{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</strong> &mdash; Expenses ({{ $expenses->count() }} vouchers)</span>
+        <span class="fw-bold text-danger">Total Expenses: {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($totalExpenses, 2) }}</span>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -73,7 +73,7 @@
                             <td>{{ $e->legalCase->case_number ?? 'General' }}</td>
                             <td>{{ $e->vendor_or_payee ?: '—' }}</td>
                             <td>{{ $e->is_billable ? 'Yes' : 'No' }}</td>
-                            <td class="text-end fw-semibold text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($e->amount, 2) }}</td>
+                            <td class="text-end fw-semibold text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($e->amount, 2) }}</td>
                         </tr>
                     @empty
                         <tr><td colspan="7" class="text-center py-4 text-muted">No expenses found.</td></tr>

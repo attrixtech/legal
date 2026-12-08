@@ -46,8 +46,8 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><strong>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</strong> &mdash; Collections ({{ $payments->count() }} receipts)</span>
-        <span class="fw-bold text-success">Total Collected: {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($totalCollected, 2) }}</span>
+        <span><strong>{{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</strong> &mdash; Collections ({{ $payments->count() }} receipts)</span>
+        <span class="fw-bold text-success">Total Collected: {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($totalCollected, 2) }}</span>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -72,7 +72,7 @@
                             <td>{{ $p->legalCase->case_number ?? 'General' }}</td>
                             <td>{{ strtoupper(str_replace('_', ' ', $p->payment_method)) }}</td>
                             <td>{{ $p->transaction_reference ?: ($p->cheque_number ?: '—') }}</td>
-                            <td class="text-end fw-semibold text-success">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($p->amount, 2) }}</td>
+                            <td class="text-end fw-semibold text-success">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($p->amount, 2) }}</td>
                         </tr>
                     @empty
                         <tr><td colspan="7" class="text-center py-4 text-muted">No collections found.</td></tr>

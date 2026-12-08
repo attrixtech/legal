@@ -24,7 +24,7 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Case Title / Matter <span class="text-danger">*</span></label>
-                    <input type="text" name="case_title" class="form-control" value="{{ old('case_title') }}" required placeholder="e.g. Ramesh Chandra vs. Municipal Corporation of Delhi">
+                    <input type="text" name="case_title" class="form-control" value="{{ old('case_title') }}" required placeholder="e.g. {{ \App\Support\CountryProfile::samplePerson(0) }} vs. {{ \App\Support\CountryProfile::sampleCompany(0) }}">
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">Client <span class="text-danger">*</span></label>
@@ -139,7 +139,7 @@
                     </select>
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label">Agreed Professional Fee ({{ \App\Models\Setting::get('currency_symbol', '₹') }})</label>
+                    <label class="form-label">Agreed Professional Fee ({{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }})</label>
                     <input type="number" step="0.01" name="total_agreed_fee" class="form-control" value="{{ old('total_agreed_fee', '0.00') }}">
                 </div>
             </div>

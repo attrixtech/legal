@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - {{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</title>
+    <title>@yield('title', 'Dashboard') - {{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</title>
 
     <!-- Bootstrap 5 & Icons -->
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}">
@@ -325,7 +325,7 @@
     <nav id="sidebar-wrapper">
         <a href="{{ route('dashboard') }}" class="sidebar-brand">
             <i class="bi bi-briefcase-fill"></i>
-            <span>{{ \App\Models\Setting::get('firm_name', 'thrumble.legal') }}</span>
+            <span>{{ \App\Models\Setting::get('firm_name', config('branding.name')) }}</span>
         </a>
 
         <ul class="sidebar-nav">
@@ -518,12 +518,28 @@
 
         <!-- Footer -->
         <footer class="app-footer no-print d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div>&copy; {{ date('Y') }} <strong>thrumble.legal</strong>. All rights reserved.</div>
-            <div>
-                Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer">Attrix Technologies</a>
-                &middot;
-                Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer">Infusionn Pvt. Ltd.</a>
-            </div>
+            <div>{{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . config('branding.name')) }}</div>
+            @if(config('branding.footer.show_credits') && (filled(config('branding.footer.credit_text')) || filled(config('branding.footer.secondary_credit_text'))))
+                <div>
+                    @if(filled(config('branding.footer.credit_text')))
+                        @if(filled(config('branding.footer.credit_url')))
+                            <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener noreferrer">{{ config('branding.footer.credit_text') }}</a>
+                        @else
+                            <span>{{ config('branding.footer.credit_text') }}</span>
+                        @endif
+                    @endif
+                    @if(filled(config('branding.footer.credit_text')) && filled(config('branding.footer.secondary_credit_text')))
+                        &middot;
+                    @endif
+                    @if(filled(config('branding.footer.secondary_credit_text')))
+                        @if(filled(config('branding.footer.secondary_credit_url')))
+                            <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener noreferrer">{{ config('branding.footer.secondary_credit_text') }}</a>
+                        @else
+                            <span>{{ config('branding.footer.secondary_credit_text') }}</span>
+                        @endif
+                    @endif
+                </div>
+            @endif
         </footer>
     </div>
 

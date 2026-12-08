@@ -39,11 +39,11 @@
             <div class="row g-3 mb-3">
                 <div class="col-md-4">
                     <label class="form-label">Primary Phone <span class="text-danger">*</span></label>
-                    <input type="text" name="phone" class="form-control" value="{{ old('phone') }}" required placeholder="+91 98765 43210">
+                    <input type="text" name="phone" class="form-control" value="{{ old('phone') }}" required placeholder="{{ \App\Support\CountryProfile::phone() }}">
                 </div>
                 <div class="col-md-4">
                     <label class="form-label">Alternate Phone / WhatsApp</label>
-                    <input type="text" name="alternate_phone" class="form-control" value="{{ old('alternate_phone') }}" placeholder="+91 98765 43211">
+                    <input type="text" name="alternate_phone" class="form-control" value="{{ old('alternate_phone') }}" placeholder="{{ \App\Support\CountryProfile::samplePhone(1) }}">
                 </div>
                 <div class="col-md-4">
                     <label class="form-label">Email Address</label>
@@ -57,8 +57,8 @@
                     <input type="text" name="company_name" class="form-control" value="{{ old('company_name') }}" placeholder="e.g. Apex Infra Pvt Ltd">
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">PAN / GST / Tax ID Number</label>
-                    <input type="text" name="tax_id" class="form-control" value="{{ old('tax_id') }}" placeholder="e.g. ABCDE1234F / GSTIN">
+                    <label class="form-label">{{ \App\Support\CountryProfile::taxIdLabel() }} / Tax ID Number</label>
+                    <input type="text" name="tax_id" class="form-control" value="{{ old('tax_id') }}" placeholder="e.g. {{ \App\Support\CountryProfile::sampleTaxId(0) }}">
                 </div>
                 <div class="col-md-4">
                     <label class="form-label">Emergency / Secondary Contact</label>

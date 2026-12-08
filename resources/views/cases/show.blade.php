@@ -76,7 +76,7 @@
             <div>
                 <div class="stat-label">Agreed Professional Fee</div>
                 <div class="stat-value fs-6 fw-bold">
-                    {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($case->total_agreed_fee, 2) }}
+                    {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($case->total_agreed_fee, 2) }}
                 </div>
             </div>
         </div>
@@ -87,7 +87,7 @@
             <div>
                 <div class="stat-label">Fee Balance Due</div>
                 <div class="stat-value fs-6 fw-bold text-danger">
-                    {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($case->balance_fee, 2) }}
+                    {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($case->balance_fee, 2) }}
                 </div>
             </div>
         </div>
@@ -387,7 +387,7 @@
                         <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-light">
                             <div>
                                 <span class="fw-semibold">Case Invoices & Payments</span>
-                                <span class="text-muted small ms-2">Agreed Fee: {{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($case->total_agreed_fee, 2) }}</span>
+                                <span class="text-muted small ms-2">Agreed Fee: {{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($case->total_agreed_fee, 2) }}</span>
                             </div>
                             <div class="d-flex gap-2">
                                 <a href="{{ route('invoices.create', ['case_id' => $case->id, 'client_id' => $case->client_id]) }}" class="btn btn-sm btn-outline-primary">
@@ -420,8 +420,8 @@
                                                 <td class="fw-semibold"><a href="{{ route('invoices.show', $inv->id) }}">{{ $inv->invoice_number }}</a></td>
                                                 <td>{{ $inv->invoice_date->format('d M Y') }}</td>
                                                 <td>{{ $inv->title }}</td>
-                                                <td class="text-end fw-semibold">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($inv->total_amount, 2) }}</td>
-                                                <td class="text-end text-danger fw-semibold">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($inv->balance_amount, 2) }}</td>
+                                                <td class="text-end fw-semibold">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($inv->total_amount, 2) }}</td>
+                                                <td class="text-end text-danger fw-semibold">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($inv->balance_amount, 2) }}</td>
                                                 <td>
                                                     <span class="badge {{ $inv->status === 'paid' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning' }}">
                                                         {{ ucfirst($inv->status) }}
@@ -456,7 +456,7 @@
                                                 <td>{{ $pmt->payment_date->format('d M Y') }}</td>
                                                 <td><span class="badge bg-light text-dark border">{{ strtoupper($pmt->payment_method) }}</span></td>
                                                 <td>{{ $pmt->transaction_reference ?: '—' }}</td>
-                                                <td class="text-end fw-bold text-success">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($pmt->amount, 2) }}</td>
+                                                <td class="text-end fw-bold text-success">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($pmt->amount, 2) }}</td>
                                                 <td class="text-end">
                                                     <a href="{{ route('payments.receipt', $pmt->id) }}" class="btn btn-sm btn-outline-secondary py-0 px-2">
                                                         <i class="bi bi-printer"></i>
@@ -496,7 +496,7 @@
                                                 <td>{{ $exp->expense_date->format('d M Y') }}</td>
                                                 <td><span class="badge bg-secondary-subtle text-secondary">{{ ucfirst(str_replace('_', ' ', $exp->category)) }}</span></td>
                                                 <td>{{ $exp->vendor_or_payee ?: '—' }}</td>
-                                                <td class="text-end fw-semibold text-danger">{{ \App\Models\Setting::get('currency_symbol', '₹') }}{{ number_format($exp->amount, 2) }}</td>
+                                                <td class="text-end fw-semibold text-danger">{{ \App\Models\Setting::get('currency_symbol', \App\Support\CountryProfile::currencySymbol()) }}{{ number_format($exp->amount, 2) }}</td>
                                                 <td>
                                                     <span class="badge {{ $exp->is_billable ? 'bg-primary-subtle text-primary' : 'bg-light text-muted' }}">
                                                         {{ $exp->is_billable ? 'Billable' : 'Firm' }}

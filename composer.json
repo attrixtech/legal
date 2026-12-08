@@ -1,21 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "thrumble/legal",
+    "name": "legal-practice/suite",
     "type": "project",
-    "description": "thrumble.legal – Advocate & Law Firm Management System.",
-    "keywords": ["thrumble.legal", "legal", "law-firm", "advocate", "laravel"],
-    "authors": [
-        {
-            "name": "Attrix Technologies",
-            "homepage": "https://www.attrixtech.com",
-            "role": "Developer"
-        },
-        {
-            "name": "Infusionn Pvt. Ltd.",
-            "homepage": "https://www.infusionn.in",
-            "role": "Marketing"
-        }
-    ],
+    "description": "Legal Practice Suite – Law Firm & Case Management System.",
+    "keywords": ["legal-practice", "legal", "law-firm", "advocate", "laravel"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
